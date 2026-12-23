@@ -1,0 +1,21 @@
+node_modules/
+.next/
+.env
+.env.local
+.env.*.local
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/.runtime-keys.json
+.runtime-keys.json
+data/backups/
+data/uploads/
+public/uploads/
+*.log
+tsconfig.tsbuildinfo
+/*.pdf
+/-33B_*.jpg
+/Jgu*.jpg
+/ShU*.jpg
+/VQh*.jpg
+/yeni logo.jpg

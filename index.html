@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turan Union Logistics | Enterprise Trucking &amp; Global Freight</title>
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-soft: #f4f8fc;
+      --navy-primary: #102b50;
+      --blue-secondary: #1769d2;
+      --blue-accent: #45a5ff;
+      --text-charcoal: #202b38;
+      --border-subtle: #e2ecf7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-charcoal);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 74px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #102b50 0%, #1769d2 62%, #45a5ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 6px 18px rgba(23, 105, 210, 0.22);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-secondary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid #d4e4f7;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy-primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--blue-secondary);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #102b50 0%, #1769d2 62%, #45a5ff 100%);
+      background-size: 160% 160%;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(23, 105, 210, 0.2);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-position 0.4s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background-position: 100% 50%;
+      box-shadow: 0 14px 28px rgba(23, 105, 210, 0.3);
+    }
+
+    .btn-primary:active,
+    .btn-outline:active,
+    .lang-btn:active {
+      transform: translateY(1px) scale(0.965);
+    }
+
+    .btn-outline {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #cbddf2;
+      color: var(--navy-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-accent);
+      background: #f4f8fc;
+      box-shadow: 0 10px 22px rgba(23, 105, 210, 0.12);
+    }
+
+    .ripple-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(69, 165, 255, 0.42);
+      transform: scale(0);
+      pointer-events: none;
+      animation: rippleBurst 0.55s ease-out forwards;
+    }
+
+    @keyframes rippleBurst {
+      to {
+        transform: scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    /* Status Banner */
+    .status-bar {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 0;
+      font-size: 13px;
+    }
+
+    .status-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #d4e4f7;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-primary);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .dot.live {
+      background: #10b981;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-left {
+      grid-column: span 6;
+    }
+
+    .hero-right {
+      grid-column: span 6;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid #dce8f5;
+      color: var(--blue-secondary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 46px;
+      line-height: 1.08;
+      font-weight: 800;
+      color: var(--navy-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 19px;
+      color: rgba(32, 43, 56, 0.82);
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #dce8f5;
+      box-shadow: 0 22px 46px rgba(16, 43, 80, 0.12);
+      background: var(--bg-soft);
+      animation: arriveTruck 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes arriveTruck {
+      0% {
+        opacity: 0;
+        transform: translateX(48px) scale(0.985);
+      }
+      70% {
+        opacity: 1;
+        transform: translateX(-3px) rotate(-0.3deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+    }
+
+    /* Info Box when server offline */
+    .server-box {
+      margin: 24px 0 48px;
+      background: var(--bg-soft);
+      border: 1px solid #d4e4f7;
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .server-box h2 {
+      font-size: 18px;
+      color: var(--navy-primary);
+      margin-bottom: 8px;
+    }
+
+    .cmd-box {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 1px solid #dce8f5;
+      border-radius: 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      color: var(--navy-primary);
+      overflow-x: auto;
+    }
+
+    /* Services Grid */
+    .section {
+      padding: 40px 0 64px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(16, 43, 80, 0.04);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #a9ccf2;
+      box-shadow: 0 18px 36px rgba(23, 105, 210, 0.12);
+    }
+
+    .card h3 {
+      font-size: 15px;
+      color: var(--navy-primary);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: rgba(32, 43, 56, 0.76);
+    }
+
+    footer {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border-subtle);
+      padding: 24px 0;
+      font-size: 12.5px;
+      color: rgba(32, 43, 56, 0.72);
+    }
+
+    @media (max-width: 960px) {
+      .hero-left,
+      .hero-right {
+        grid-column: span 12;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      h1 {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <img src="public/images/turan-union-logo.jpg" alt="Turan Union Logistics Inc" style="height:46px;width:auto;max-width:220px;object-fit:contain;border-radius:8px;background:#fff;" onerror="this.style.display='none'" />
+      </div>
+      <div class="nav-actions">
+        <div class="lang-group" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" onclick="setLanguage('en', this)">EN</button>
+          <button type="button" class="lang-btn" onclick="setLanguage('tr', this)">TR</button>
+          <button type="button" class="lang-btn" onclick="setLanguage('ru', this)">RU</button>
+        </div>
+        <a href="http://localhost:3000/trucks-for-sale" class="btn-outline" data-i18n="trucksBtn">Trucks for Sale</a>
+        <a href="http://localhost:3000/quote" class="btn-outline" data-i18n="quoteBtn">Get a Free Quote</a>
+        <a href="http://localhost:3000/" class="btn-primary" data-i18n="openLiveBtn">Open Live Platform</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <div class="container status-inner">
+      <div class="pill">
+        <span id="srvDot" class="dot"></span>
+        <span id="srvStatus" data-i18n="checking">Checking local Next.js server (http://localhost:3000)...</span>
+      </div>
+      <div style="font-size: 12px; color: #1769d2; font-weight: 600;" data-i18n="crossBrowserNote">
+        Compatible with Chrome, Edge, Firefox, Safari &amp; Mobile Browsers
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-badge" data-i18n="badge">ENTERPRISE FREIGHT &amp; SUPPLY CHAIN PLATFORM</div>
+          <h1 data-i18n="headline">Moving Your Business Forward.</h1>
+          <p class="hero-sub" data-i18n="subheadline">Reliable Freight. Intelligent Logistics. Global Connections.</p>
+          <div class="cta-row">
+            <a href="http://localhost:3000/quote" class="btn-primary" data-i18n="quoteBtn">Get a Free Quote</a>
+            <a href="http://localhost:3000/tracking" class="btn-outline" data-i18n="trackBtn">Track Your Shipment</a>
+            <a href="http://localhost:3000/careers/driver" class="btn-primary" style="background:linear-gradient(135deg,#ea580c 0%,#f59e0b 52%,#d97706 100%);border:1px solid #fbbf24;" data-i18n="driverBtn">APPLY AS A DRIVER</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-card" id="heroTruckCard">
+            <img src="./public/images/hero-semi-truck.jpg" alt="Turan Union Class-8 Semi-Truck" />
+            <button type="button" onclick="replayTruck()" style="position:absolute;top:14px;right:14px;padding:7px 14px;border-radius:999px;background:rgba(16,43,80,0.9);color:#fff;border:1px solid rgba(69,165,255,0.5);font-size:11px;font-weight:700;cursor:pointer;" data-i18n="replayBtn">Replay Arrival</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="server-box" id="launcherBox">
+      <h2 data-i18n="launcherTitle">Live Full-Stack Platform Launcher</h2>
+      <p style="font-size: 13.5px; color: rgba(32,43,56,0.8);" data-i18n="launcherDesc">
+        If the local server is running, you will be redirected automatically to http://localhost:3000. If it is not started yet, run the command below inside the project folder and click "Open Live Platform":
+      </p>
+      <div class="cmd-box">npm.cmd run start</div>
+    </section>
+
+    <section class="section">
+      <h2 style="font-size: 24px; color: var(--navy-primary); font-weight: 800;" data-i18n="servicesHeading">Enterprise Logistics Divisions</h2>
+      <div class="grid-4">
+        <div class="card">
+          <h3 data-i18n="s1t">Full Truckload (FTL)</h3>
+          <p data-i18n="s1d">Dedicated 53-foot capacity with direct point-to-point transit.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="s2t">Less Than Truckload (LTL)</h3>
+          <p data-i18n="s2d">Cost-optimized consolidated freight for 1 to 12 pallets.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="s3t">Cross-Border Freight</h3>
+          <p data-i18n="s3d">Seamless US–Canada–Mexico corridors with customs readiness.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="s4t">Tracking &amp; PDF Quotes</h3>
+          <p data-i18n="s4d">Real-time route map, smart rate calculator, and CO₂ analytics.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <span>&copy; 2026 Turan Union Logistics</span>
+      <span data-i18n="footerRight">Zero-Error Cross-Browser Entry · Enterprise White &amp; Blue Platform</span>
+    </div>
+  </footer>
+
+  <script>
+    var TRANSLATIONS = {
+      en: {
+        brandSub: "Enterprise Logistics",
+        trucksBtn: "Trucks for Sale",
+        driverBtn: "APPLY AS A DRIVER",
+        quoteBtn: "Get a Free Quote",
+        openLiveBtn: "Open Live Platform",
+        trackBtn: "Track Your Shipment",
+        checking: "Checking local Next.js server (http://localhost:3000)...",
+        liveReady: "Live server detected — opening http://localhost:3000...",
+        offlineReady: "Server offline — local standalone preview active (run npm.cmd run start for full DB & portals)",
+        crossBrowserNote: "Compatible with Chrome, Edge, Firefox, Safari & Mobile Browsers",
+        badge: "ENTERPRISE FREIGHT & SUPPLY CHAIN PLATFORM",
+        headline: "Moving Your Business Forward.",
+        subheadline: "Reliable Freight. Intelligent Logistics. Global Connections.",
+        launcherTitle: "Live Full-Stack Platform Launcher",
+        launcherDesc: "If the local server is running, you will be redirected automatically to http://localhost:3000. If it is not started yet, run the command below inside the project folder and click Open Live Platform:",
+        servicesHeading: "Enterprise Logistics Divisions",
+        s1t: "Full Truckload (FTL)",
+        s1d: "Dedicated 53-foot capacity with direct point-to-point transit.",
+        s2t: "Less Than Truckload (LTL)",
+        s2d: "Cost-optimized consolidated freight for 1 to 12 pallets.",
+        s3t: "Cross-Border Freight",
+        s3d: "Seamless US–Canada–Mexico corridors with customs readiness.",
+        s4t: "Tracking & PDF Quotes",
+        s4d: "Real-time route map, smart rate calculator, and CO₂ analytics.",
+        replayBtn: "Replay Arrival",
+        footerRight: "Zero-Error Cross-Browser Entry · Enterprise White & Blue Platform"
+      },
+      tr: {
+        brandSub: "Kurumsal Lojistik",
+        trucksBtn: "Satılık Trucklar",
+        driverBtn: "ŞOFÖR OLARAK BAŞVUR",
+        quoteBtn: "Ücretsiz Teklif Al",
+        openLiveBtn: "Canlı Platformu Aç",
+        trackBtn: "Kargonuzu Takip Edin",
+        checking: "Yerel Next.js sunucusu kontrol ediliyor (http://localhost:3000)...",
+        liveReady: "Canlı sunucu aktif — http://localhost:3000 açılıyor...",
+        offlineReady: "Sunucu kapalı — yerel önizleme aktif (tam veritabanı ve portallar için npm.cmd run start çalıştırın)",
+        crossBrowserNote: "Chrome, Edge, Firefox, Safari ve Mobil Tarayıcılarla Tam Uyumlu",
+        badge: "KURUMSAL NAKLİYE VE TEDARİK ZİNCİRİ PLATFORMU",
+        headline: "İşinizi İleriye Taşıyoruz.",
+        subheadline: "Güvenilir Taşımacılık. Akıllı Lojistik. Küresel Bağlantılar.",
+        launcherTitle: "Canlı Full-Stack Platform Başlatıcı",
+        launcherDesc: "Yerel sunucu çalışıyorsa otomatik olarak http://localhost:3000 adresine yönlendirilirsiniz. Başlatılmadıysa proje klasöründe aşağıdaki komutu çalıştırıp Canlı Platformu Aç butonuna tıklayın:",
+        servicesHeading: "Kurumsal Lojistik Birimleri",
+        s1t: "Komple Tır Taşımacılığı (FTL)",
+        s1d: "Noktadan noktaya doğrudan transit sağlayan özel 53 ft treyler kapasitesi.",
+        s2t: "Parsiyel Yük Taşımacılığı (LTL)",
+        s2d: "1 ila 12 palet arası gönderiler için maliyet optimizasyonlu taşımacılık.",
+        s3t: "Sınır Ötesi Taşımacılık",
+        s3d: "Gümrük hazırlıklı kesintisiz ABD–Kanada–Meksika koridorları.",
+        s4t: "Takip ve PDF Teklif",
+        s4d: "Canlı rota haritası, akıllı fiyat hesaplayıcı ve CO₂ analizi.",
+        replayBtn: "Gelişi Tekrar Oynat",
+        footerRight: "Hatasız Tarayıcı Uyumlu Giriş · Kurumsal Beyaz & Mavi Platform"
+      },
+      ru: {
+        brandSub: "Корпоративная логистика",
+        trucksBtn: "Тягачи на продажу",
+        driverBtn: "СТАТЬ ВОДИТЕЛЕМ",
+        quoteBtn: "Получить расчёт",
+        openLiveBtn: "Открыть платформу",
+        trackBtn: "Отследить ваш груз",
+        checking: "Проверка локального сервера (http://localhost:3000)...",
+        liveReady: "Сервер активен — переход на http://localhost:3000...",
+        offlineReady: "Сервер не запущен — активен автономный режим (запустите npm.cmd run start для полной БД)",
+        crossBrowserNote: "Совместимо с Chrome, Edge, Firefox, Safari и мобильными браузерами",
+        badge: "КОРПОРАТИВНАЯ ПЛАТФОРМА ГРУЗОПЕРЕВОЗОК",
+        headline: "Двигаем ваш бизнес вперёд.",
+        subheadline: "Надёжные грузы. Интеллектуальная логистика. Глобальные связи.",
+        launcherTitle: "Запуск полной платформы",
+        launcherDesc: "Если локальный сервер запущен, вы будете автоматически перенаправлены на http://localhost:3000. Если нет — выполните команду ниже и нажмите Открыть платформу:",
+        servicesHeading: "Подразделения корпоративной логистики",
+        s1t: "Полная загрузка фуры (FTL)",
+        s1d: "Выделенная 53-футовая фура с прямой доставкой от двери до двери.",
+        s2t: "Сборные грузы (LTL)",
+        s2d: "Экономичная доставка партий от 1 до 12 паллет.",
+        s3t: "Трансграничные перевозки",
+        s3d: "Коридоры США–Канада–Мексика с таможенной готовностью.",
+        s4t: "Отслеживание и PDF-расчёт",
+        s4d: "Интерактивная карта, калькулятор ставок и расчёт CO₂.",
+        replayBtn: "Повторить прибытие",
+        footerRight: "Безошибочный запуск в любом браузере · Корпоративная платформа"
+      }
+    };
+
+    var currentLang = "en";
+
+    function setLanguage(lang, btn) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      var btns = document.querySelectorAll(".lang-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove("active");
+      }
+      if (btn) btn.classList.add("active");
+      var dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      var nodes = document.querySelectorAll("[data-i18n]");
+      for (var j = 0; j < nodes.length; j++) {
+        var key = nodes[j].getAttribute("data-i18n");
+        if (dict[key]) nodes[j].textContent = dict[key];
+      }
+    }
+
+    function replayTruck() {
+      var card = document.getElementById("heroTruckCard");
+      if (!card) return;
+      card.style.animation = "none";
+      void card.offsetWidth;
+      card.style.animation = "arriveTruck 1.3s cubic-bezier(0.22, 1, 0.36, 1) both";
+    }
+
+    document.addEventListener("click", function (e) {
+      var target = e.target;
+      while (target && target !== document.body) {
+        if (target.classList && (target.classList.contains("btn-primary") || target.classList.contains("btn-outline") || target.tagName === "BUTTON")) {
+          var rect = target.getBoundingClientRect();
+          var size = Math.max(rect.width, rect.height);
+          var dot = document.createElement("span");
+          dot.className = "ripple-dot";
+          dot.style.width = size + "px";
+          dot.style.height = size + "px";
+          dot.style.left = (e.clientX - rect.left - size / 2) + "px";
+          dot.style.top = (e.clientY - rect.top - size / 2) + "px";
+          target.appendChild(dot);
+          setTimeout(function () {
+            if (dot && dot.parentNode) dot.parentNode.removeChild(dot);
+          }, 560);
+          break;
+        }
+        target = target.parentNode;
+      }
+    });
+
+    (function checkLiveServer() {
+      var dot = document.getElementById("srvDot");
+      var statusEl = document.getElementById("srvStatus");
+      if (typeof fetch !== "function") {
+        statusEl.setAttribute("data-i18n", "offlineReady");
+        statusEl.textContent = TRANSLATIONS[currentLang].offlineReady;
+        return;
+      }
+      try {
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 1300) : null;
+        fetch("http://localhost:3000/api/health", {
+          mode: "no-cors",
+          signal: controller ? controller.signal : undefined
+        })
+          .then(function () {
+            if (timer) clearTimeout(timer);
+            dot.classList.add("live");
+            statusEl.setAttribute("data-i18n", "liveReady");
+            statusEl.textContent = TRANSLATIONS[currentLang].liveReady;
+            setTimeout(function () {
+              window.location.href = "http://localhost:3000/";
+            }, 350);
+          })
+          .catch(function () {
+            if (timer) clearTimeout(timer);
+            statusEl.setAttribute("data-i18n", "offlineReady");
+            statusEl.textContent = TRANSLATIONS[currentLang].offlineReady;
+          });
+      } catch (e) {
+        statusEl.setAttribute("data-i18n", "offlineReady");
+        statusEl.textContent = TRANSLATIONS[currentLang].offlineReady;
+      }
+    })();
+
+    (function protectInspect() {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        return false;
+      }, true);
+      document.addEventListener("keydown", function (e) {
+        var k = (e.key || "").toUpperCase();
+        var cmd = e.ctrlKey || e.metaKey;
+        if (
+          e.key === "F12" ||
+          e.keyCode === 123 ||
+          (cmd && e.shiftKey && (k === "I" || k === "J" || k === "C" || k === "K")) ||
+          (e.metaKey && e.altKey && (k === "I" || k === "J" || k === "C" || k === "U")) ||
+          (cmd && (k === "U" || k === "S"))
+        ) {
+          e.preventDefault();
+          return false;
+        }
+      }, true);
+    })();
+  </script>
+</body>
+</html>

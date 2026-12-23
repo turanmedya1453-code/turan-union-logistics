@@ -359,11 +359,16 @@ export async function handleAdminTelegramUpdate(update: TelegramUpdate, override
     if (data.startsWith("adm:rot:")) {
       const scope = data.replace("adm:rot:", "") as PortalScope;
       const newPath = rotateScopeLink(scope);
+      const baseUrl =
+        process.env.APP_PUBLIC_URL?.replace(/\/+$/, "") ||
+        (process.env.NODE_ENV === "production"
+          ? "https://turan-union-web-production.up.railway.app"
+          : "http://localhost:3000");
       recordAuditLog({ actorEmail: actorTag, action: "TELEGRAM_ROTATE_LINK", targetType: scope, ipAddress: `tg:${sender.id}` });
       await sendMsg(
         token,
         chatId,
-        `🔑 <b>Yeni ${escapeTgHtml(scope)} Linki Üretildi:</b>\n<code>http://localhost:3000${escapeTgHtml(newPath)}</code>\n\n⚠️ <i>Güvenlik için bu mesajı kullandıktan sonra sohbetten silin.</i>`,
+        `🔑 <b>Yeni ${escapeTgHtml(scope)} Linki Üretildi:</b>\n<code>${baseUrl}${escapeTgHtml(newPath)}</code>\n\n⚠️ <i>Güvenlik için bu mesajı kullandıktan sonra sohbetten silin.</i>`,
         ADMIN_MAIN_KB
       );
       return `rot:${scope}`;

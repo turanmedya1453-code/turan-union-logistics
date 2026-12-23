@@ -187,6 +187,10 @@ export function notifyAdminTelegram(
         text: htmlText,
         parse_mode: "HTML",
         ...(inlineKeyboard ? { reply_markup: { inline_keyboard: inlineKeyboard } } : {}),
+      }).then((res) => {
+        if (!res.ok) {
+          console.error("TG_NOTIFY_ADMIN_ERROR:", cid, res.description || "unknown");
+        }
       });
     }
   } catch {

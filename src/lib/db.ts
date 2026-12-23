@@ -636,7 +636,6 @@ function initSchema(db: DatabaseSync): void {
     CREATE INDEX IF NOT EXISTS idx_docs_customer ON documents(customer_id);
     CREATE INDEX IF NOT EXISTS idx_auth_sessions_active ON auth_sessions(expires_at, revoked);
     CREATE INDEX IF NOT EXISTS idx_sec_alerts_resolved ON security_alerts(resolved, id);
-    CREATE INDEX IF NOT EXISTS idx_ai_chat_created ON ai_chat_logs(created_at);
 
     CREATE TABLE IF NOT EXISTS rate_limits (
       bucket_key TEXT PRIMARY KEY,
@@ -681,5 +680,7 @@ function initSchema(db: DatabaseSync): void {
       was_helpful INTEGER,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    CREATE INDEX IF NOT EXISTS idx_ai_chat_created ON ai_chat_logs(created_at);
   `);
 }

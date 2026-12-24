@@ -170,24 +170,6 @@ export function parseDetailedUserAgent(ua: string): {
   return { deviceType, browser, browserVersion, os };
 }
 
-const TIMEZONE_TO_LOCATION: Record<string, { country: string; region: string; city: string }> = {
-  "Asia/Tashkent": { country: "Uzbekistan", region: "Tashkent", city: "Tashkent" },
-  "Asia/Samarkand": { country: "Uzbekistan", region: "Samarkand", city: "Samarkand" },
-  "Europe/Istanbul": { country: "Turkey", region: "Istanbul", city: "Istanbul" },
-  "Asia/Istanbul": { country: "Turkey", region: "Istanbul", city: "Istanbul" },
-  "Europe/Moscow": { country: "Russia", region: "Moscow", city: "Moscow" },
-  "America/Chicago": { country: "United States", region: "Illinois", city: "Chicago" },
-  "America/New_York": { country: "United States", region: "New York", city: "New York City" },
-  "America/Los_Angeles": { country: "United States", region: "California", city: "Los Angeles" },
-  "America/Denver": { country: "United States", region: "Colorado", city: "Denver" },
-  "America/Toronto": { country: "Canada", region: "Ontario", city: "Toronto" },
-  "America/Mexico_City": { country: "Mexico", region: "Mexico City", city: "Mexico City" },
-  "Europe/London": { country: "United Kingdom", region: "England", city: "London" },
-  "Europe/Berlin": { country: "Germany", region: "Berlin", city: "Berlin" },
-  "Asia/Almaty": { country: "Kazakhstan", region: "Almaty", city: "Almaty" },
-  "Asia/Baku": { country: "Azerbaijan", region: "Baku", city: "Baku" },
-};
-
 function getGeoCache() {
   if (!globalThis.__turanGeoCache) {
     globalThis.__turanGeoCache = new Map();
@@ -208,63 +190,117 @@ function countryCodeToEnglish(code: string): string {
   return code;
 }
 
+function decodeHeaderText(val: string | null): string {
+  if (!val) return "";
+  const trimmed = val.trim();
+  if (!trimmed) return "";
+  try {
+    return decodeURIComponent(trimmed);
+  } catch {
+    return trimmed;
+  }
+}
+
 async function queryVerifiedDualGeo(targetIp?: string, timezone?: string): Promise<{
   ip: string;
   ipVersion: "IPv4" | "IPv6";
   geo: GeoInfo;
 } | null> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 1100);
+  const timer = setTimeout(() => controller.abort(), 2200);
 
   const ipwhoisUrl = targetIp ? `https://ipwho.is/${encodeURIComponent(targetIp)}` : "https://ipwho.is/";
   const ipinfoUrl = targetIp ? `https://ipinfo.io/${encodeURIComponent(targetIp)}/json` : "https://ipinfo.io/json";
+  const ipapiUrl = targetIp
+    ? `http://ip-api.com/json/${encodeURIComponent(targetIp)}?fields=status,country,regionName,city,isp,lat,lon,query`
+    : "http://ip-api.com/json/?fields=status,country,regionName,city,isp,lat,lon,query";
 
-  const [whoisRes, infoRes] = await Promise.allSettled([
+  const [whoisRes, infoRes, apiRes] = await Promise.allSettled([
     fetch(ipwhoisUrl, { signal: controller.signal }).then((r) => (r.ok ? r.json() : null)),
     fetch(ipinfoUrl, { signal: controller.signal }).then((r) => (r.ok ? r.json() : null)),
+    fetch(ipapiUrl, { signal: controller.signal }).then((r) => (r.ok ? r.json() : null)),
   ]);
   clearTimeout(timer);
 
   const w = whoisRes.status === "fulfilled" ? (whoisRes.value as Record<string, unknown> | null) : null;
   const inf = infoRes.status === "fulfilled" ? (infoRes.value as Record<string, unknown> | null) : null;
+  const ap = apiRes.status === "fulfilled" ? (apiRes.value as Record<string, unknown> | null) : null;
 
   const wOk = Boolean(w && w.success === true && typeof w.country === "string");
-  const infOk = Boolean(inf && typeof inf.city === "string" && typeof inf.country === "string");
+  const infOk = Boolean(inf && typeof inf.country === "string" && (typeof inf.city === "string" || typeof inf.ip === "string"));
+  const apOk = Boolean(ap && ap.status === "success" && typeof ap.country === "string");
 
-  if (!wOk && !infOk) return null;
+  if (!wOk && !infOk && !apOk) return null;
 
-  const resolvedIp = String((wOk ? w?.ip : inf?.ip) || targetIp || "127.0.0.1");
+  const resolvedIp = String((wOk ? w?.ip : apOk ? ap?.query : inf?.ip) || targetIp || "127.0.0.1");
   const ipVersion: "IPv4" | "IPv6" = resolvedIp.includes(":") ? "IPv6" : "IPv4";
 
   const wCountry = wOk ? String(w?.country) : "";
+  const apCountry = apOk ? String(ap?.country) : "";
   const infCountry = infOk ? countryCodeToEnglish(String(inf?.country)) : "";
-  const country = wCountry || infCountry || "Unknown";
+  const country = apCountry || wCountry || infCountry || "Unknown";
 
-  const wCity = wOk ? String(w?.city || "") : "";
-  const infCity = infOk ? String(inf?.city || "") : "";
-  const wRegion = wOk ? String(w?.region || wCity || "") : "";
-  const infRegion = infOk ? String(inf?.region || infCity || "") : "";
+  const apCity = apOk ? String(ap?.city || "").trim() : "";
+  const wCity = wOk ? String(w?.city || "").trim() : "";
+  const infCity = infOk ? String(inf?.city || "").trim() : "";
 
-  let chosenCity = infCity || wCity || "Unknown";
-  let chosenRegion = infRegion || wRegion || null;
+  const apRegion = apOk ? String(ap?.regionName || "").trim() : "";
+  const wRegion = wOk ? String(w?.region || "").trim() : "";
+  const infRegion = infOk ? String(inf?.region || "").trim() : "";
 
-  // Cross-check timezone hint if providers disagree
-  if (wCity && infCity && wCity.toLowerCase() !== infCity.toLowerCase() && timezone?.includes("/")) {
-    const tzCity = timezone.split("/").pop()?.replace(/_/g, " ").toLowerCase() || "";
-    if (tzCity && wCity.toLowerCase().includes(tzCity)) {
-      chosenCity = wCity;
-      chosenRegion = wRegion || chosenRegion;
-    } else if (tzCity && infCity.toLowerCase().includes(tzCity)) {
-      chosenCity = infCity;
-      chosenRegion = infRegion || chosenRegion;
+  const cityCandidates = [
+    { city: apCity, region: apRegion },
+    { city: infCity, region: infRegion },
+    { city: wCity, region: wRegion },
+  ].filter((c) => Boolean(c.city));
+
+  let chosenCity = cityCandidates[0]?.city || "Unknown";
+  let chosenRegion: string | null = cityCandidates[0]?.region || apRegion || wRegion || infRegion || null;
+
+  // Prefer city agreed upon by 2+ independent GeoIP providers
+  if (cityCandidates.length >= 2) {
+    const freq = new Map<string, { count: number; city: string; region: string }>();
+    for (const c of cityCandidates) {
+      const k = c.city.toLowerCase();
+      const prev = freq.get(k);
+      freq.set(k, { count: (prev?.count || 0) + 1, city: prev?.city || c.city, region: prev?.region || c.region });
+    }
+    let best: { count: number; city: string; region: string } | null = null;
+    for (const v of freq.values()) {
+      if (v.count >= 2 && (!best || v.count > best.count)) best = v;
+    }
+    if (best) {
+      chosenCity = best.city;
+      chosenRegion = best.region || chosenRegion;
+    } else if (timezone?.includes("/")) {
+      // Only break ties among already-resolved real IP cities using timezone hint
+      const tzCity = timezone.split("/").pop()?.replace(/_/g, " ").toLowerCase() || "";
+      const tzHit = tzCity ? cityCandidates.find((c) => c.city.toLowerCase().includes(tzCity)) : undefined;
+      if (tzHit) {
+        chosenCity = tzHit.city;
+        chosenRegion = tzHit.region || chosenRegion;
+      }
     }
   }
 
   const wConn = wOk && typeof w?.connection === "object" && w?.connection ? (w.connection as Record<string, unknown>) : null;
-  const ispRaw = String(wConn?.isp || wConn?.org || inf?.org || "").replace(/^AS\d+\s+/, "").trim() || null;
+  const ispRaw =
+    String(ap?.isp || wConn?.isp || wConn?.org || inf?.org || "")
+      .replace(/^AS\d+\s+/, "")
+      .trim() || null;
 
-  let approxLat: number | null = wOk && typeof w?.latitude === "number" ? Number(w.latitude) : null;
-  let approxLng: number | null = wOk && typeof w?.longitude === "number" ? Number(w.longitude) : null;
+  let approxLat: number | null =
+    apOk && typeof ap?.lat === "number"
+      ? Number(ap.lat)
+      : wOk && typeof w?.latitude === "number"
+        ? Number(w.latitude)
+        : null;
+  let approxLng: number | null =
+    apOk && typeof ap?.lon === "number"
+      ? Number(ap.lon)
+      : wOk && typeof w?.longitude === "number"
+        ? Number(w.longitude)
+        : null;
   if ((approxLat === null || approxLng === null) && infOk && typeof inf?.loc === "string") {
     const [la, ln] = String(inf.loc).split(",");
     if (la && ln) {
@@ -273,6 +309,7 @@ async function queryVerifiedDualGeo(targetIp?: string, timezone?: string): Promi
     }
   }
 
+  const activeSources = [apOk, wOk, infOk].filter(Boolean).length;
   return {
     ip: resolvedIp,
     ipVersion,
@@ -283,7 +320,7 @@ async function queryVerifiedDualGeo(targetIp?: string, timezone?: string): Promi
       isp: ispRaw,
       approxLat,
       approxLng,
-      geoSource: wOk && infOk ? "verified_dual_geo" : infOk ? "verified_ipinfo" : "verified_ipwhois",
+      geoSource: activeSources >= 2 ? "verified_multi_geo" : apOk ? "verified_ipapi" : infOk ? "verified_ipinfo" : "verified_ipwhois",
     },
   };
 }
@@ -296,20 +333,24 @@ export async function resolveNetworkAndGeo(
   isLoopback: boolean,
   timezone?: string
 ): Promise<{ ip: string; ipVersion: "IPv4" | "IPv6"; geo: GeoInfo }> {
-  const cfCountry = req.headers.get("cf-ipcountry") || req.headers.get("x-vercel-ip-country");
-  const cfCity = req.headers.get("x-vercel-ip-city") || req.headers.get("cf-ipcity");
-  const cfRegion = req.headers.get("x-vercel-ip-country-region") || req.headers.get("cf-region") || null;
+  const rawEdgeCountry = req.headers.get("cf-ipcountry") || req.headers.get("x-vercel-ip-country");
+  const edgeCountry = rawEdgeCountry && rawEdgeCountry !== "XX" && rawEdgeCountry !== "T1" ? countryCodeToEnglish(rawEdgeCountry) : null;
+  const rawEdgeCity = decodeHeaderText(req.headers.get("x-vercel-ip-city") || req.headers.get("cf-ipcity"));
+  const edgeCity =
+    rawEdgeCity && !["unknown", "xx", "detected city"].includes(rawEdgeCity.toLowerCase()) ? rawEdgeCity : "";
+  const edgeRegion = decodeHeaderText(req.headers.get("x-vercel-ip-country-region") || req.headers.get("cf-region")) || null;
   const cfLat = req.headers.get("x-vercel-ip-latitude") || req.headers.get("cf-iplatitude");
   const cfLng = req.headers.get("x-vercel-ip-longitude") || req.headers.get("cf-iplongitude");
 
-  if (cfCountry && cfCountry !== "XX" && cfCountry !== "T1") {
+  // Only short-circuit from edge headers when an actual real city was supplied by the CDN
+  if (edgeCountry && edgeCity) {
     return {
       ip,
       ipVersion,
       geo: {
-        country: countryCodeToEnglish(cfCountry),
-        city: cfCity || "Detected City",
-        region: cfRegion || cfCity || null,
+        country: edgeCountry,
+        city: edgeCity,
+        region: edgeRegion || edgeCity,
         isp: "CDN Edge Routed",
         approxLat: cfLat ? Number(cfLat) : null,
         approxLng: cfLng ? Number(cfLng) : null,
@@ -318,7 +359,7 @@ export async function resolveNetworkAndGeo(
     };
   }
 
-  // Loopback / local LAN adapter on host accessing local server -> resolve host's verified WAN IPv4 + Dual Geo
+  // Loopback / local LAN adapter accessing local server -> resolve host's verified WAN IPv4 + Geo
   if (isLoopback || isPrivate) {
     const wanHit = globalThis.__turanWanCache;
     if (wanHit && wanHit.expiresAt > Date.now()) {
@@ -350,48 +391,35 @@ export async function resolveNetworkAndGeo(
     try {
       const verifiedPublic = await queryVerifiedDualGeo(ip, timezone);
       if (verifiedPublic) {
-        cache.set(ip, { data: verifiedPublic.geo, expiresAt: Date.now() + 15 * 60_000 });
-        return verifiedPublic;
+        const mergedGeo: GeoInfo = {
+          ...verifiedPublic.geo,
+          country: verifiedPublic.geo.country !== "Unknown" ? verifiedPublic.geo.country : edgeCountry || "Unknown",
+          region: verifiedPublic.geo.region || edgeRegion || null,
+        };
+        cache.set(ip, { data: mergedGeo, expiresAt: Date.now() + 15 * 60_000 });
+        return { ip, ipVersion, geo: mergedGeo };
       }
     } catch {
-      // fall through cleanly to timezone fallback
+      // fall through cleanly without fabricating a fake city
     }
   }
 
   const normalizedIp = isLoopback ? "127.0.0.1" : ip;
   const normalizedVer: "IPv4" | "IPv6" = normalizedIp.includes(":") ? "IPv6" : "IPv4";
 
-  if (timezone && TIMEZONE_TO_LOCATION[timezone]) {
-    const mapped = TIMEZONE_TO_LOCATION[timezone];
+  // Never fabricate a city name from timezone when a public IP is present; only report genuine unknowns
+  if (!isPrivate) {
     return {
       ip: normalizedIp,
       ipVersion: normalizedVer,
       geo: {
-        country: mapped.country,
-        city: mapped.city,
-        region: mapped.region,
-        isp: isPrivate ? "Local / Private Network (LAN)" : "Direct ISP (Timezone Hint)",
-        approxLat: null,
-        approxLng: null,
-        geoSource: isPrivate ? "local_network_timezone_hint" : "browser_timezone",
-      },
-    };
-  }
-
-  if (timezone && timezone.includes("/")) {
-    const [regionPart, cityPart] = timezone.split("/");
-    const cleanCity = (cityPart || "Unknown").replace(/_/g, " ");
-    return {
-      ip: normalizedIp,
-      ipVersion: normalizedVer,
-      geo: {
-        country: regionPart,
-        city: cleanCity,
-        region: cleanCity,
-        isp: isPrivate ? "Local / Private Network (LAN)" : "Direct ISP",
-        approxLat: null,
-        approxLng: null,
-        geoSource: isPrivate ? "local_network_timezone_hint" : "browser_timezone",
+        country: edgeCountry || "Unknown",
+        city: "Unknown",
+        region: edgeRegion || null,
+        isp: null,
+        approxLat: cfLat ? Number(cfLat) : null,
+        approxLng: cfLng ? Number(cfLng) : null,
+        geoSource: edgeCountry ? "cf_country_only" : "unresolved",
       },
     };
   }
@@ -400,15 +428,109 @@ export async function resolveNetworkAndGeo(
     ip: normalizedIp,
     ipVersion: normalizedVer,
     geo: {
-      country: isPrivate ? "Local Network" : "Unknown",
-      city: isPrivate ? "Localhost" : "Unknown",
-      region: isPrivate ? "Local" : null,
-      isp: isPrivate ? "Loopback / LAN" : "Unknown ISP",
+      country: "Local Network",
+      city: "Localhost",
+      region: "Local",
+      isp: "Loopback / LAN",
       approxLat: null,
       approxLng: null,
       geoSource: "local_network",
     },
   };
+}
+
+/**
+ * Retroactively resolves real IP cities for legacy visitor rows that recorded "Detected City"
+ * when Cloudflare Free did not pass cf-ipcity. Uses cached real GeoIP lookup, never fabricates a city.
+ */
+export async function repairUnknownGeoSessions(): Promise<void> {
+  try {
+    const db = getDb();
+    const staleRows = db
+      .prepare(`
+        SELECT DISTINCT ip_address
+        FROM visitor_sessions
+        WHERE (city IN ('Detected City', 'Unknown', '') OR city IS NULL)
+          AND ip_address IS NOT NULL
+          AND ip_address != ''
+          AND ip_address != '127.0.0.1'
+          AND ip_address != '::1'
+        LIMIT 12
+      `)
+      .all() as Array<{ ip_address: string }>;
+
+    if (staleRows.length === 0) return;
+
+    const cache = getGeoCache();
+    for (const row of staleRows) {
+      const ip = row.ip_address.trim();
+      const isPrivate =
+        ip.startsWith("10.") ||
+        ip.startsWith("192.168.") ||
+        ip.startsWith("fc") ||
+        ip.startsWith("fd") ||
+        ip.startsWith("fe80:") ||
+        /^172\.(1[6-9]|2\d|3[0-1])\./.test(ip);
+      if (isPrivate) continue;
+
+      let resolvedGeo: GeoInfo | null = cache.get(ip)?.data || null;
+      if (!resolvedGeo) {
+        const res = await queryVerifiedDualGeo(ip);
+        if (res && res.geo.city && res.geo.city !== "Unknown") {
+          resolvedGeo = res.geo;
+          cache.set(ip, { data: resolvedGeo, expiresAt: Date.now() + 15 * 60_000 });
+        }
+      }
+
+      if (resolvedGeo && resolvedGeo.city && resolvedGeo.city !== "Unknown") {
+        db.prepare(`
+          UPDATE visitor_sessions
+          SET country = CASE WHEN ? != 'Unknown' THEN ? ELSE country END,
+              city = ?,
+              region = COALESCE(?, region),
+              isp = COALESCE(?, isp),
+              approx_lat = COALESCE(?, approx_lat),
+              approx_lng = COALESCE(?, approx_lng),
+              geo_source = ?
+          WHERE ip_address = ? AND (city IN ('Detected City', 'Unknown', '') OR city IS NULL)
+        `).run(
+          resolvedGeo.country,
+          resolvedGeo.country,
+          resolvedGeo.city,
+          resolvedGeo.region,
+          resolvedGeo.isp,
+          resolvedGeo.approxLat,
+          resolvedGeo.approxLng,
+          resolvedGeo.geoSource,
+          ip
+        );
+
+        db.prepare(`
+          UPDATE visitors
+          SET country = CASE WHEN ? != 'Unknown' THEN ? ELSE country END,
+              city = ?,
+              region = COALESCE(?, region),
+              isp = COALESCE(?, isp),
+              approx_lat = COALESCE(?, approx_lat),
+              approx_lng = COALESCE(?, approx_lng),
+              geo_source = ?
+          WHERE ip_address = ? AND (city IN ('Detected City', 'Unknown', '') OR city IS NULL)
+        `).run(
+          resolvedGeo.country,
+          resolvedGeo.country,
+          resolvedGeo.city,
+          resolvedGeo.region,
+          resolvedGeo.isp,
+          resolvedGeo.approxLat,
+          resolvedGeo.approxLng,
+          resolvedGeo.geoSource,
+          ip
+        );
+      }
+    }
+  } catch {
+    // never fail analytics response due to background geo enrichment
+  }
 }
 
 export function buildVisitorFingerprintHash(ua: string, screenResolution: string, timezone: string): string {

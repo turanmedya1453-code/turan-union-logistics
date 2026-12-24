@@ -5,7 +5,7 @@ import {
   verifyEncryptedAdminRouteToken,
 } from "@/lib/auth";
 import { enforceApiSecurityGuard } from "@/lib/security";
-import { buildLiveAnalyticsSnapshot, normalizeUtcIso } from "@/lib/analytics-server";
+import { buildLiveAnalyticsSnapshot, normalizeUtcIso, repairUnknownGeoSessions } from "@/lib/analytics-server";
 import { withApiHandler } from "@/lib/api-handler";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +42,8 @@ export async function GET(req: NextRequest, context: { params: Promise<{ token: 
     }));
     return NextResponse.json({ sessionId: detailSessionId, events });
   }
+
+  await repairUnknownGeoSessions();
 
   const snapshot = buildLiveAnalyticsSnapshot({
     country: sp.get("country") || undefined,

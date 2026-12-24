@@ -824,8 +824,10 @@ export default function AdminVisitorsTab({ adminToken, role, postAction }: Admin
               const visitNum = Math.max(1, Number(v.visitor_total_sessions || 1));
               const isRepeat = Number(v.is_returning) === 1 || visitNum > 1;
               const countryStr = String(v.country || "Unknown");
-              const regionStr = String(v.region || v.city || "—");
-              const cityStr = String(v.city || "—");
+              const rawCityStr = String(v.city || "");
+              const rawRegionStr = String(v.region || "");
+              const cityStr = !rawCityStr || rawCityStr === "Detected City" || rawCityStr === "Unknown" ? "—" : rawCityStr;
+              const regionStr = !rawRegionStr || rawRegionStr === "Detected City" || rawRegionStr === "Unknown" ? cityStr : rawRegionStr;
               const dObj = new Date(String(v.started_at));
               const formattedDateTime = Number.isNaN(dObj.getTime())
                 ? String(v.started_at)

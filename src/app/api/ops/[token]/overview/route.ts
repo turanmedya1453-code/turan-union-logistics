@@ -22,7 +22,7 @@ import {
   listFeatureControls,
   seedDefaultFeatureControls,
 } from "@/lib/feature-controls";
-import { buildLiveAnalyticsSnapshot } from "@/lib/analytics-server";
+import { buildLiveAnalyticsSnapshot, repairUnknownGeoSessions } from "@/lib/analytics-server";
 import { getTelegramConfig, maskSecretToken, parseAdminChatIds, saveTelegramConfig, tgApiCall } from "@/lib/telegram-config";
 import { ensureTelegramPollingStarted, verifyAndSyncBotUsernames } from "@/lib/telegram-bot-runner";
 import {
@@ -128,6 +128,9 @@ export async function GET(req: NextRequest, context: { params: Promise<{ token: 
   const customPages = db.prepare("SELECT * FROM custom_pages ORDER BY id DESC").all();
 
   const isSuperAdmin = auth.session.role === "admin";
+  if (isSuperAdmin) {
+    await repairUnknownGeoSessions();
+  }
   const analyticsSnapshot = isSuperAdmin
     ? buildLiveAnalyticsSnapshot({
         country: countryFilter || undefined,

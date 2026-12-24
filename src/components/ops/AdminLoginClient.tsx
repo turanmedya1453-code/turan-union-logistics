@@ -4,10 +4,14 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ShieldAlert, Lock, Mail, KeyRound, ArrowRight, ShieldCheck } from "lucide-react";
 import { LanguageSwitcher, useLanguage } from "@/components/LanguageProvider";
+import { useSiteConfig } from "@/components/SiteConfigProvider";
 
 export default function AdminLoginClient({ adminToken }: { adminToken: string }) {
   const router = useRouter();
   const { tr, lang } = useLanguage();
+  const { siteConfig } = useSiteConfig();
+  const adminLogo =
+    siteConfig.brandAssets?.adminPortalLogoUrl || siteConfig.logoUrl || "/images/turan-union-logo.jpg";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [totpCode, setTotpCode] = useState("");
@@ -55,9 +59,9 @@ export default function AdminLoginClient({ adminToken }: { adminToken: string })
       <div className="w-full max-w-md enterprise-card rounded-3xl p-8">
         <div className="text-center mb-6">
           <img
-            src="/images/turan-union-logo.jpg"
-            alt="Turan Union Logistics Inc"
-            className="h-14 w-auto max-w-[230px] object-contain mx-auto mb-3 rounded-xl bg-white px-3 py-1.5 border border-[#E2ECF7] shadow-xs"
+            src={adminLogo}
+            alt={siteConfig.brandName || "Turan Union Logistics Inc"}
+            className="tu-brand-logo-img h-14 w-auto max-w-[230px] object-contain mx-auto mb-3 rounded-xl bg-white px-3 py-1.5 border border-[#E2ECF7] shadow-xs"
           />
           <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#1769D2]">
             {tr("AES-256-GCM Verified Gateway")} · 2FA TOTP

@@ -789,7 +789,9 @@ html.tu-dark .soft-blue-gradient {
 }
 
 /* Keep brand logos crystal-clear in unified pure-white porcelain plaques */
-html.tu-dark img[src*="turan-union-logo"] {
+html.tu-dark img[src*="turan-union-logo"],
+html.tu-dark img.tu-brand-logo-img,
+html.tu-dark img[src*="/api/brand-assets/"] {
   background-color: #ffffff !important;
   box-shadow: 0 0 24px rgba(69, 165, 255, 0.24);
 }
@@ -800,7 +802,8 @@ html.tu-dark .tu-logo-plaque {
   box-shadow: 0 24px 64px rgba(2, 8, 20, 0.72), 0 0 46px rgba(69, 165, 255, 0.26) !important;
 }
 
-html.tu-dark .tu-logo-plaque img[src*="turan-union-logo"] {
+html.tu-dark .tu-logo-plaque img[src*="turan-union-logo"],
+html.tu-dark .tu-logo-plaque img.tu-brand-logo-img {
   box-shadow: none !important;
 }
 

@@ -14,9 +14,13 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { FeatureGate } from "@/components/FeatureControlProvider";
+import { useSiteConfig } from "@/components/SiteConfigProvider";
 
 export default function DriverCareerPortal() {
   const { tr, lang } = useLanguage();
+  const { siteConfig } = useSiteConfig();
+  const careerTruckImage =
+    siteConfig.brandAssets?.fleetDryVanImage || siteConfig.hero.heroImage || "/images/hero-semi-truck.jpg";
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -131,7 +135,7 @@ export default function DriverCareerPortal() {
 
           <div className="lg:col-span-6">
             <div className="rounded-3xl overflow-hidden border border-[#DCE8F5] shadow-xl">
-              <img src="/images/hero-semi-truck.jpg" alt="Modern Class-8 semi-truck on highway" className="w-full h-80 object-cover" />
+              <img src={careerTruckImage} alt="Modern Class-8 semi-truck on highway" className="w-full h-80 object-cover" />
             </div>
           </div>
         </div>

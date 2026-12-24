@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Wrench, Phone, Mail, MapPin, RefreshCw } from "lucide-react";
 import { useFeatureControls } from "@/components/FeatureControlProvider";
+import { useSiteConfig } from "@/components/SiteConfigProvider";
 import { DEFAULT_SITE_MAINTENANCE_MESSAGE } from "@/lib/feature-controls-defaults";
 
 /**
@@ -14,7 +15,10 @@ import { DEFAULT_SITE_MAINTENANCE_MESSAGE } from "@/lib/feature-controls-default
 export default function SiteMaintenanceOverlay() {
   const pathname = usePathname() || "/";
   const { getControl, refreshControls } = useFeatureControls();
+  const { siteConfig } = useSiteConfig();
   const ctrl = getControl("site_maintenance_mode");
+  const maintenanceLogo =
+    siteConfig.brandAssets?.maintenanceLogoUrl || siteConfig.logoUrl || "/images/turan-union-logo.jpg";
 
   const isAdminRoute = pathname.startsWith("/ops/");
   const isMaintenanceActive = !isAdminRoute && Boolean(ctrl?.is_enabled);
@@ -47,9 +51,9 @@ export default function SiteMaintenanceOverlay() {
         <div className="flex justify-center">
           <div className="tu-logo-plaque inline-flex items-center justify-center px-6 py-4 rounded-2xl bg-white border border-[#DCE8F5] shadow-md">
             <img
-              src="/images/turan-union-logo.jpg"
-              alt="Turan Union Logistics Inc"
-              className="h-16 sm:h-20 w-auto object-contain"
+              src={maintenanceLogo}
+              alt={siteConfig.brandName || "Turan Union Logistics Inc"}
+              className="tu-brand-logo-img h-16 sm:h-20 w-auto object-contain"
             />
           </div>
         </div>

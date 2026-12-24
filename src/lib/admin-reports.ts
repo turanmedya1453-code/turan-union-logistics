@@ -3,7 +3,7 @@ import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { getDb } from "@/lib/db";
 import { buildLiveAnalyticsSnapshot, type AnalyticsFilterParams } from "@/lib/analytics-server";
-import { formatMoneyUsd, formatPdfDuration, formatPdfTimestamp, getCorporateLogoDataUri, registerCorporatePdfFont } from "@/lib/pdf-helper";
+import { formatMoneyUsd, formatPdfDuration, formatPdfTimestamp, getCorporateLogoAsset, registerCorporatePdfFont } from "@/lib/pdf-helper";
 
 export type ReportDataset = "shipments" | "visitors" | "analytics" | "quotes" | "invoices" | "security";
 
@@ -19,19 +19,19 @@ function createLandscapePdf(title: string, subtitle: string, kpis: PdfKpiItem[],
   doc.setFillColor(16, 43, 80);
   doc.rect(0, 0, 842, 68, "F");
 
-  const logoUri = getCorporateLogoDataUri();
+  const logoAsset = getCorporateLogoAsset();
   let textStartX = 36;
-  if (logoUri) {
+  if (logoAsset) {
     doc.setFillColor(255, 255, 255);
     doc.roundedRect(36, 12, 128, 44, 5, 5, "F");
-    doc.addImage(logoUri, "JPEG", 42, 15, 116, 38);
+    doc.addImage(logoAsset.dataUri, logoAsset.format, 42, 15, 116, 38);
     textStartX = 178;
   }
 
   doc.setTextColor(255, 255, 255);
   doc.setFont(fontName, "bold");
   doc.setFontSize(14);
-  doc.text(logoUri ? title : `TURAN UNION LOGISTICS - ${title}`, textStartX, 32);
+  doc.text(logoAsset ? title : `TURAN UNION LOGISTICS - ${title}`, textStartX, 32);
   doc.setFont(fontName, "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(215, 232, 250);

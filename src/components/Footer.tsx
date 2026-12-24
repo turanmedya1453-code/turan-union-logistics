@@ -45,11 +45,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              {siteConfig.logoUrl ? (
+              {(siteConfig.brandAssets ? siteConfig.brandAssets.footerLogoUrl : siteConfig.logoUrl) ? (
                 <img
-                  src={siteConfig.logoUrl}
+                  src={siteConfig.brandAssets ? siteConfig.brandAssets.footerLogoUrl : siteConfig.logoUrl}
                   alt={siteConfig.brandName}
-                  className="h-12 sm:h-14 w-auto max-w-[230px] object-contain rounded-xl bg-white px-2.5 py-1.5 border border-[#E2ECF7] shadow-xs"
+                  className="tu-brand-logo-img h-12 sm:h-14 w-auto max-w-[230px] object-contain rounded-xl bg-white px-2.5 py-1.5 border border-[#E2ECF7] shadow-xs"
                 />
               ) : (
                 <>

@@ -1,20 +1,23 @@
 import Link from "next/link";
 import { Truck, ShieldCheck, Gauge, Snowflake, Layers, ArrowRight } from "lucide-react";
 import { T } from "@/components/LanguageProvider";
+import { getServerSiteConfig } from "@/lib/site-config-server";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Fleet & Equipment",
   description: "Inspect Turan Union Logistics Class-8 tractors, 53ft dry vans, multi-temp reefers, flatbeds, and telematics safety standards.",
 };
 
-const EQUIPMENT = [
-  { name: "53' Air-Ride Dry Van Fleet", specs: "Up to 45,000 lbs · 26–30 Pallets", image: "/images/hero-semi-truck.jpg", icon: Truck },
-  { name: "53' Temperature-Controlled Reefers", specs: "-20°F to +70°F Dual-Zone", image: "/images/reefer-cold-chain.jpg", icon: Snowflake },
-  { name: "48' / 53' Flatbed & Step-Deck", specs: "Up to 48,000 lbs · Heavy Tarps", image: "/images/cross-border-corridor.jpg", icon: Layers },
-  { name: "26' Liftgate Urban Box Trucks", specs: "10,000 lbs Payload · Hydraulic Liftgate", image: "/images/last-mile-delivery.jpg", icon: Gauge },
-];
-
 export default function FleetPage() {
+  const cfg = getServerSiteConfig();
+  const EQUIPMENT = [
+    { name: "53' Air-Ride Dry Van Fleet", specs: "Up to 45,000 lbs · 26–30 Pallets", image: cfg.brandAssets?.fleetDryVanImage || "/images/hero-semi-truck.jpg", icon: Truck },
+    { name: "53' Temperature-Controlled Reefers", specs: "-20°F to +70°F Dual-Zone", image: cfg.brandAssets?.fleetReeferImage || "/images/reefer-cold-chain.jpg", icon: Snowflake },
+    { name: "48' / 53' Flatbed & Step-Deck", specs: "Up to 48,000 lbs · Heavy Tarps", image: cfg.brandAssets?.fleetFlatbedImage || "/images/cross-border-corridor.jpg", icon: Layers },
+    { name: "26' Liftgate Urban Box Trucks", specs: "10,000 lbs Payload · Hydraulic Liftgate", image: cfg.brandAssets?.fleetBoxTruckImage || "/images/last-mile-delivery.jpg", icon: Gauge },
+  ];
   return (
     <div className="bg-white min-h-screen">
       <section className="bg-[#F4F8FC] border-b border-[#E2ECF7] py-14">

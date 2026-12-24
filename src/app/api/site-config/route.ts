@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
-import { DEFAULT_SITE_CONFIG, ensureSeeded } from "@/lib/seed";
+import { ensureSeeded } from "@/lib/seed";
+import { getServerSiteConfig } from "@/lib/site-config-server";
 import { enforceApiSecurityGuard } from "@/lib/security";
 import { withApiHandler } from "@/lib/api-handler";
 
@@ -13,20 +14,7 @@ export async function GET(req: NextRequest) {
     if (guardErr) return guardErr;
     const db = getDb();
 
-  const cfgRow = db.prepare("SELECT value_json FROM site_config WHERE key = 'main'").get() as { value_json: string } | undefined;
-  let siteConfig = DEFAULT_SITE_CONFIG;
-  if (cfgRow) {
-    try {
-      const parsed = JSON.parse(cfgRow.value_json);
-      siteConfig = {
-        ...DEFAULT_SITE_CONFIG,
-        ...parsed,
-        logoUrl: parsed.logoUrl || DEFAULT_SITE_CONFIG.logoUrl,
-      };
-    } catch {
-      siteConfig = DEFAULT_SITE_CONFIG;
-    }
-  }
+  const siteConfig = getServerSiteConfig();
 
   const services = db
     .prepare("SELECT * FROM managed_services WHERE active = 1 ORDER BY sort_order ASC, id ASC")

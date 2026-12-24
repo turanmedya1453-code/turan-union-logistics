@@ -14,7 +14,8 @@ import { readBoundedJsonBody, withApiHandler } from "@/lib/api-handler";
 import { encryptField, encryptPortalRouteToken, hashPassword, hashToken } from "@/lib/crypto";
 import { enforceApiSecurityGuard } from "@/lib/security";
 import { buildOtpAuthUri, generateBackupCodes, generateBase32Secret } from "@/lib/totp";
-import { DEFAULT_SITE_CONFIG } from "@/lib/seed";
+import { mergeSiteConfig, sanitizeBrandAssetUrl } from "@/lib/seed-defaults";
+import { getServerSiteConfig } from "@/lib/site-config-server";
 import { isValidPhotoUrl, queryTruckListings } from "@/lib/truck-listings";
 import {
   DEFAULT_MAINTENANCE_MESSAGE,
@@ -121,15 +122,7 @@ export async function GET(req: NextRequest, context: { params: Promise<{ token: 
     .all();
 
   // Super Admin Site Config, Services, Campaigns, Custom Pages
-  const cfgRow = db.prepare("SELECT value_json FROM site_config WHERE key = 'main'").get() as { value_json: string } | undefined;
-  let siteConfig = DEFAULT_SITE_CONFIG;
-  if (cfgRow) {
-    try {
-      siteConfig = { ...DEFAULT_SITE_CONFIG, ...JSON.parse(cfgRow.value_json) };
-    } catch {
-      siteConfig = DEFAULT_SITE_CONFIG;
-    }
-  }
+  const siteConfig = getServerSiteConfig();
   const managedServices = db.prepare("SELECT * FROM managed_services ORDER BY sort_order ASC, id ASC").all();
   const campaigns = db.prepare("SELECT * FROM campaigns ORDER BY id DESC").all();
   const customPages = db.prepare("SELECT * FROM custom_pages ORDER BY id DESC").all();
@@ -270,6 +263,11 @@ const adminActionSchema = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("delete_service"),
     id: z.coerce.number(),
+  }),
+  z.object({
+    action: z.literal("update_service_image"),
+    serviceId: z.coerce.number().int().positive(),
+    image: z.string().min(2).max(500),
   }),
   z.object({
     action: z.literal("upsert_campaign"),
@@ -632,8 +630,9 @@ export async function POST(req: NextRequest, context: { params: Promise<{ token:
 
   // --- SITE CMS ACTIONS ---
   if (d.action === "save_site_config") {
+    const normalized = mergeSiteConfig(d.config);
     db.prepare("INSERT OR REPLACE INTO site_config (key, value_json, updated_at) VALUES ('main', ?, datetime('now'))").run(
-      JSON.stringify(d.config)
+      JSON.stringify(normalized)
     );
     recordAuditLog({
       actorUserId: auth.session.uid,
@@ -641,6 +640,24 @@ export async function POST(req: NextRequest, context: { params: Promise<{ token:
       action: "UPDATE_SITE_CONFIG",
       targetType: "site_config",
       targetId: "main",
+      ipAddress: ip,
+    });
+    return NextResponse.json({ ok: true, siteConfig: normalized });
+  }
+
+  if (d.action === "update_service_image") {
+    const cleanImg = sanitizeBrandAssetUrl(d.image, "/images/hero-semi-truck.jpg") || "/images/hero-semi-truck.jpg";
+    db.prepare("UPDATE managed_services SET image = ?, updated_at = datetime('now') WHERE id = ?").run(
+      cleanImg,
+      d.serviceId
+    );
+    recordAuditLog({
+      actorUserId: auth.session.uid,
+      actorEmail: auth.session.email,
+      action: "UPDATE_SERVICE_IMAGE",
+      targetType: "service",
+      targetId: String(d.serviceId),
+      details: { image: cleanImg },
       ipAddress: ip,
     });
     return NextResponse.json({ ok: true });

@@ -85,15 +85,55 @@ export function formatMoneyUsd(val: unknown): string {
   return `$${num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-let cachedLogoDataUri: string | null | undefined;
+import { getServerSiteConfig } from "@/lib/site-config-server";
+
+export interface CorporateLogoAsset {
+  dataUri: string;
+  format: "JPEG" | "PNG";
+}
+
+function readPdfCompatibleLogoFile(filePath: string): CorporateLogoAsset | null {
+  try {
+    if (!fs.existsSync(filePath)) return null;
+    const buf = fs.readFileSync(filePath);
+    if (buf.length < 12) return null;
+    if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+      return { dataUri: `data:image/jpeg;base64,${buf.toString("base64")}`, format: "JPEG" };
+    }
+    if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+      return { dataUri: `data:image/png;base64,${buf.toString("base64")}`, format: "PNG" };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function getCorporateLogoAsset(): CorporateLogoAsset | null {
+  const cfg = getServerSiteConfig();
+  const configured = cfg.brandAssets?.pdfLogoUrl || cfg.logoUrl || "/images/turan-union-logo.jpg";
+
+  let candidatePath: string | null = null;
+  if (configured.startsWith("/api/brand-assets/")) {
+    const file = path.basename(configured.slice("/api/brand-assets/".length).split("?")[0]);
+    const brandDir = path.resolve(process.cwd(), "data", "uploads", "brand");
+    const resolved = path.resolve(brandDir, file);
+    if (resolved.startsWith(brandDir + path.sep)) candidatePath = resolved;
+  } else if (configured.startsWith("/images/")) {
+    const file = path.basename(configured.slice("/images/".length).split("?")[0]);
+    const pubDir = path.resolve(process.cwd(), "public", "images");
+    const resolved = path.resolve(pubDir, file);
+    if (resolved.startsWith(pubDir + path.sep)) candidatePath = resolved;
+  }
+
+  if (candidatePath) {
+    const custom = readPdfCompatibleLogoFile(candidatePath);
+    if (custom) return custom;
+  }
+
+  return readPdfCompatibleLogoFile(path.join(process.cwd(), "public", "images", "turan-union-logo.jpg"));
+}
 
 export function getCorporateLogoDataUri(): string | null {
-  if (cachedLogoDataUri !== undefined) return cachedLogoDataUri;
-  const p = path.join(process.cwd(), "public", "images", "turan-union-logo.jpg");
-  if (fs.existsSync(p)) {
-    cachedLogoDataUri = `data:image/jpeg;base64,${fs.readFileSync(p).toString("base64")}`;
-  } else {
-    cachedLogoDataUri = null;
-  }
-  return cachedLogoDataUri;
+  return getCorporateLogoAsset()?.dataUri || null;
 }

@@ -22,13 +22,15 @@ import {
   BrainCircuit,
   Power,
   Wrench,
+  ImagePlus,
 } from "lucide-react";
 import { LanguageSwitcher, useLanguage } from "@/components/LanguageProvider";
 import { ThemeSwitcher } from "@/components/ThemeProvider";
 import { useFeatureControls } from "@/components/FeatureControlProvider";
-import type { SiteConfigType } from "@/components/SiteConfigProvider";
+import { useSiteConfig, type SiteConfigType } from "@/components/SiteConfigProvider";
 import type { FeatureControlItem } from "@/lib/feature-controls-defaults";
 import AdminSiteCmsTab from "@/components/ops/AdminSiteCmsTab";
+import AdminLogoManagerTab from "@/components/ops/AdminLogoManagerTab";
 import AdminVisitorsTab from "@/components/ops/AdminVisitorsTab";
 import AdminSecurityTab from "@/components/ops/AdminSecurityTab";
 import AdminTruckSalesTab from "@/components/ops/AdminTruckSalesTab";
@@ -82,9 +84,10 @@ export default function AdminDashboardClient({ adminToken }: { adminToken: strin
   const router = useRouter();
   const { tr, lang } = useLanguage();
   const { broadcastControls } = useFeatureControls();
+  const { siteConfig: liveSiteConfig, refreshSiteConfig } = useSiteConfig();
   const [data, setData] = useState<AdminOverviewData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<"crm" | "site" | "buttons" | "telegram" | "ai_training" | "visitors" | "overview" | "shipments" | "truck_sales" | "finance" | "leads" | "cms" | "security">("visitors");
+  const [tab, setTab] = useState<"crm" | "logos" | "site" | "buttons" | "telegram" | "ai_training" | "visitors" | "overview" | "shipments" | "truck_sales" | "finance" | "leads" | "cms" | "security">("visitors");
   const [notice, setNotice] = useState("");
   const [rotatedLink, setRotatedLink] = useState("");
   const [liveAutoSync, setLiveAutoSync] = useState(true);
@@ -206,6 +209,21 @@ export default function AdminDashboardClient({ adminToken }: { adminToken: strin
     if (Array.isArray(json.featureControls)) {
       broadcastControls(json.featureControls);
     }
+    const actionName = String(payload.action || "");
+    if (
+      [
+        "save_site_config",
+        "upsert_service",
+        "delete_service",
+        "update_service_image",
+        "upsert_campaign",
+        "delete_campaign",
+        "upsert_custom_page",
+        "delete_custom_page",
+      ].includes(actionName)
+    ) {
+      await refreshSiteConfig();
+    }
     setNotice(successMsg);
     await loadAll(true);
     return json;
@@ -256,9 +274,9 @@ export default function AdminDashboardClient({ adminToken }: { adminToken: strin
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <img
-              src="/images/turan-union-logo.jpg"
-              alt="Turan Union Logistics Inc"
-              className="h-9 sm:h-10 w-auto max-w-[165px] object-contain rounded-lg bg-white border border-[#E2ECF7] px-1.5 py-0.5 shrink-0"
+              src={liveSiteConfig.brandAssets?.adminPortalLogoUrl || liveSiteConfig.logoUrl || "/images/turan-union-logo.jpg"}
+              alt={liveSiteConfig.brandName || "Turan Union Logistics Inc"}
+              className="tu-brand-logo-img h-9 sm:h-10 w-auto max-w-[165px] object-contain rounded-lg bg-white border border-[#E2ECF7] px-1.5 py-0.5 shrink-0"
             />
             <div className="min-w-0">
               <div className="text-xs sm:text-sm font-extrabold text-[#102B50] truncate">SUPER ADMIN CONTROL CENTER</div>
@@ -395,6 +413,7 @@ export default function AdminDashboardClient({ adminToken }: { adminToken: strin
             { id: "buttons", label: lang === "tr" ? "Buton & Özellik Yönetimi" : lang === "ru" ? "Управление кнопками (ON/OFF)" : "Button & Feature Control", icon: Sliders },
             { id: "telegram", label: lang === "tr" ? "Telegram Bot Merkezi" : lang === "ru" ? "Telegram Боты" : "Telegram Bot Center", icon: Bot },
             { id: "ai_training", label: lang === "tr" ? "AI Asistan Eğitimi" : lang === "ru" ? "Обучение ИИ" : "AI Training Center", icon: BrainCircuit },
+            { id: "logos", label: lang === "tr" ? "Logolar & Görseller" : lang === "ru" ? "Логотипы и медиа" : "Logos & Media", icon: ImagePlus },
             { id: "site", label: lang === "tr" ? "Tam Site Kontrolü (CMS & Tasarım)" : lang === "ru" ? "Управление сайтом (CMS)" : "Full Site Control (CMS & Design)", icon: Palette },
             { id: "shipments", label: lang === "tr" ? "Sevkiyat, Filo ve Sürücüler" : lang === "ru" ? "Грузы, автопарк и водители" : "Shipments, Fleet & Drivers", icon: Truck },
             { id: "truck_sales", label: lang === "tr" ? "Truck İlan Yönetimi" : lang === "ru" ? "Продажа тягачей (Иланы)" : "Truck Sales Management", icon: Plus },
@@ -462,6 +481,16 @@ export default function AdminDashboardClient({ adminToken }: { adminToken: strin
           />
         )}
 
+        {/* TAB: LOGO & BRAND MEDIA CONTROL CENTER */}
+        {tab === "logos" && (
+          <AdminLogoManagerTab
+            adminToken={adminToken}
+            siteConfig={data.siteConfig}
+            services={data.managedServices}
+            postAction={postAction}
+          />
+        )}
+
         {/* TAB: FULL SITE CONTROL (CMS, DESIGN, SERVICES, CAMPAIGNS, CUSTOM PAGES) */}
         {tab === "site" && (
           <AdminSiteCmsTab
@@ -469,6 +498,7 @@ export default function AdminDashboardClient({ adminToken }: { adminToken: strin
             services={data.managedServices}
             campaigns={data.campaigns}
             customPages={data.customPages}
+            onOpenLogoManager={() => setTab("logos")}
             postAction={postAction}
           />
         )}

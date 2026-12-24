@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { SkipForward } from "lucide-react";
+import { useSiteConfig } from "@/components/SiteConfigProvider";
 
 const SESSION_KEY = "turan_intro_shown_v1";
 
@@ -11,7 +12,10 @@ const SESSION_KEY = "turan_intro_shown_v1";
  * so the original company logo renders at 0ms before any homepage frame paints.
  */
 export default function IntroSplash() {
+  const { siteConfig } = useSiteConfig();
   const [exiting, setExiting] = useState(false);
+  const introLogo =
+    siteConfig.brandAssets?.introLogoUrl || siteConfig.logoUrl || "/images/turan-union-logo.jpg";
 
   useEffect(() => {
     const html = document.documentElement;
@@ -114,9 +118,9 @@ export default function IntroSplash() {
 
           <div className="tu-logo-plaque intro-logo-enter relative overflow-hidden rounded-2xl bg-white px-5 py-4 sm:px-7 sm:py-5 border border-[#DCE8F5] shadow-[0_18px_48px_rgba(16,43,80,0.12)]">
             <img
-              src="/images/turan-union-logo.jpg"
-              alt="Turan Union Logistics Inc."
-              className="w-[240px] sm:w-[360px] md:w-[440px] h-auto object-contain block relative z-10 select-none"
+              src={introLogo}
+              alt={siteConfig.brandName || "Turan Union Logistics Inc."}
+              className="tu-brand-logo-img w-[240px] sm:w-[360px] md:w-[440px] h-auto object-contain block relative z-10 select-none"
               loading="eager"
               decoding="async"
               fetchPriority="high"

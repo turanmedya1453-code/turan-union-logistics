@@ -69,11 +69,11 @@ export default function Navbar() {
       {/* Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[3.85rem] py-1.5 flex items-center justify-between gap-3">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group min-w-0">
-          {siteConfig.logoUrl ? (
+          {(siteConfig.brandAssets ? siteConfig.brandAssets.navbarLogoUrl : siteConfig.logoUrl) ? (
             <img
-              src={siteConfig.logoUrl}
+              src={siteConfig.brandAssets ? siteConfig.brandAssets.navbarLogoUrl : siteConfig.logoUrl}
               alt={siteConfig.brandName}
-              className="h-10 sm:h-12 w-auto max-w-[185px] sm:max-w-[225px] object-contain rounded-xl bg-white px-2 py-1 border border-[#E2ECF7] transition-transform duration-200 group-hover:scale-[1.02]"
+              className="tu-brand-logo-img h-10 sm:h-12 w-auto max-w-[185px] sm:max-w-[225px] object-contain rounded-xl bg-white px-2 py-1 border border-[#E2ECF7] transition-transform duration-200 group-hover:scale-[1.02]"
             />
           ) : (
             <>

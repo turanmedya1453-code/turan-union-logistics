@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Palette, Layout, Menu as MenuIcon, Briefcase, Megaphone, FilePlus2, Trash2, Save, ExternalLink } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Palette, Layout, Menu as MenuIcon, Briefcase, Megaphone, FilePlus2, Trash2, Save, ExternalLink, ImagePlus } from "lucide-react";
 import type { SiteConfigType } from "@/components/SiteConfigProvider";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -10,6 +10,7 @@ interface AdminSiteCmsTabProps {
   services: Array<Record<string, unknown>>;
   campaigns: Array<Record<string, unknown>>;
   customPages: Array<Record<string, unknown>>;
+  onOpenLogoManager?: () => void;
   postAction: (payload: Record<string, unknown>, msg: string) => Promise<unknown>;
 }
 
@@ -18,10 +19,15 @@ export default function AdminSiteCmsTab({
   services,
   campaigns,
   customPages,
+  onOpenLogoManager,
   postAction,
 }: AdminSiteCmsTabProps) {
   const { lang } = useLanguage();
   const [cfg, setCfg] = useState<SiteConfigType>(siteConfig);
+
+  useEffect(() => {
+    setCfg(siteConfig);
+  }, [siteConfig]);
   const [newNavLabel, setNewNavLabel] = useState("");
   const [newNavHref, setNewNavHref] = useState("/");
 
@@ -91,8 +97,20 @@ export default function AdminSiteCmsTab({
             <input type="text" value={cfg.brandSubtitle} onChange={(e) => setCfg({ ...cfg, brandSubtitle: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-[#D4E4F7]" />
           </div>
           <div>
-            <label className="font-semibold text-[#102B50] block mb-1">Logo Image URL (Optional)</label>
-            <input type="text" value={cfg.logoUrl} onChange={(e) => setCfg({ ...cfg, logoUrl: e.target.value })} placeholder="/images/logo.png" className="w-full px-3 py-2 rounded-xl border border-[#D4E4F7]" />
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <label className="font-semibold text-[#102B50]">Logo Image URL (Optional)</label>
+              {onOpenLogoManager && (
+                <button
+                  type="button"
+                  onClick={onOpenLogoManager}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1769D2] hover:underline"
+                >
+                  <ImagePlus className="w-3 h-3" />
+                  {lang === "tr" ? "Tüm Logoları Yönet →" : "Manage All Logos →"}
+                </button>
+              )}
+            </div>
+            <input type="text" value={cfg.logoUrl} onChange={(e) => setCfg({ ...cfg, logoUrl: e.target.value })} placeholder="/images/turan-union-logo.jpg" className="w-full px-3 py-2 rounded-xl border border-[#D4E4F7]" />
           </div>
         </div>
 

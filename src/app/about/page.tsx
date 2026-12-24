@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ShieldCheck, Globe2, Cpu, Award, ArrowRight } from "lucide-react";
 import { T } from "@/components/LanguageProvider";
+import { getServerSiteConfig } from "@/lib/site-config-server";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "About Us",
@@ -8,6 +11,8 @@ export const metadata = {
 };
 
 export default function AboutPage() {
+  const cfg = getServerSiteConfig();
+  const terminalImg = cfg.brandAssets?.terminalImage || "/images/fleet-terminal.jpg";
   return (
     <div className="bg-white min-h-screen">
       <section className="bg-[#F4F8FC] border-b border-[#E2ECF7] py-14">
@@ -31,7 +36,7 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-6">
             <div className="rounded-3xl overflow-hidden border border-[#DCE8F5] shadow-xl">
-              <img src="/images/fleet-terminal.jpg" alt="Turan Union Logistics terminal and semi-truck fleet" className="w-full h-80 object-cover" />
+              <img src={terminalImg} alt="Turan Union Logistics terminal and semi-truck fleet" className="w-full h-80 object-cover" />
             </div>
           </div>
         </div>

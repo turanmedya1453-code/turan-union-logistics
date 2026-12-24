@@ -1,10 +1,10 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { DEFAULT_SITE_CONFIG } from "@/lib/seed-defaults";
+import { DEFAULT_SITE_CONFIG, mergeSiteConfig, type SiteConfigType } from "@/lib/seed-defaults";
 import { SERVICES_CATALOG, type ServiceItem } from "@/lib/services-data";
 
-export type SiteConfigType = typeof DEFAULT_SITE_CONFIG;
+export type { SiteConfigType };
 
 export interface CampaignItem {
   id: number;
@@ -51,8 +51,16 @@ function applyThemeVars(colors: SiteConfigType["colors"]) {
   if (colors.bgSoft) root.setProperty("--bg-soft", colors.bgSoft);
 }
 
-export function SiteConfigProvider({ children }: { children: React.ReactNode }) {
-  const [siteConfig, setSiteConfig] = useState<SiteConfigType>(DEFAULT_SITE_CONFIG);
+export function SiteConfigProvider({
+  children,
+  initialSiteConfig,
+}: {
+  children: React.ReactNode;
+  initialSiteConfig?: SiteConfigType;
+}) {
+  const [siteConfig, setSiteConfig] = useState<SiteConfigType>(() =>
+    initialSiteConfig ? mergeSiteConfig(initialSiteConfig) : DEFAULT_SITE_CONFIG
+  );
   const [services, setServices] = useState<ServiceItem[]>(SERVICES_CATALOG);
   const [campaigns, setCampaigns] = useState<CampaignItem[]>([]);
   const [customPages, setCustomPages] = useState<CustomPageSummary[]>([]);
@@ -68,8 +76,9 @@ export function SiteConfigProvider({ children }: { children: React.ReactNode }) 
         customPages?: CustomPageSummary[];
       };
       if (data.siteConfig) {
-        setSiteConfig(data.siteConfig);
-        applyThemeVars(data.siteConfig.colors);
+        const merged = mergeSiteConfig(data.siteConfig);
+        setSiteConfig(merged);
+        applyThemeVars(merged.colors);
       }
       if (data.services && data.services.length > 0) setServices(data.services);
       if (data.campaigns) setCampaigns(data.campaigns);

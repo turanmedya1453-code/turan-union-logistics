@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { RotateCcw, Play, CheckCircle2, Gauge, Navigation, ArrowUpRight, AlertOctagon } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useTheme } from "@/components/ThemeProvider";
+import { useSiteConfig } from "@/components/SiteConfigProvider";
 import { FeatureGate } from "@/components/FeatureControlProvider";
 
 type TruckPhase = "approaching" | "braking" | "docked" | "cruising" | "departing" | "brakeTest";
@@ -11,6 +12,9 @@ type TruckPhase = "approaching" | "braking" | "docked" | "cruising" | "departing
 export default function TruckCorridorAnimation() {
   const { tr } = useLanguage();
   const { theme } = useTheme();
+  const { siteConfig } = useSiteConfig();
+  const corridorLogo =
+    siteConfig.brandAssets?.corridorTruckLogoUrl || siteConfig.logoUrl || "/images/turan-union-logo.jpg";
   const isDark = theme === "dark";
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [phase, setPhase] = useState<TruckPhase>("approaching");
@@ -294,7 +298,7 @@ export default function TruckCorridorAnimation() {
                   <path d="M 42 114 L 360 114 L 360 124 L 42 124 Z" fill="#1769D2" opacity="0.92" />
                   <path d="M 42 124 L 360 124 L 360 128 L 42 128 Z" fill="#45A5FF" />
                   <image
-                    href="/images/turan-union-logo.jpg"
+                    href={corridorLogo}
                     x="110"
                     y="58"
                     width="180"

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { getDb } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
 import { calculateFreightQuote, type PricingRuleConfig } from "@/lib/pricing";
-import { getCorporateLogoDataUri, registerCorporatePdfFont } from "@/lib/pdf-helper";
+import { getCorporateLogoAsset, registerCorporatePdfFont } from "@/lib/pdf-helper";
 import { enforceApiSecurityGuard } from "@/lib/security";
 import { readBoundedJsonBody, withApiHandler } from "@/lib/api-handler";
 
@@ -49,12 +49,12 @@ export async function POST(req: NextRequest) {
   // Top Navy Corporate Banner
   doc.setFillColor(16, 43, 80); // #102B50
   doc.rect(0, 0, 612, 92, "F");
-  const logoUri = getCorporateLogoDataUri();
+  const logoAsset = getCorporateLogoAsset();
   let titleX = 42;
-  if (logoUri) {
+  if (logoAsset) {
     doc.setFillColor(255, 255, 255);
     doc.roundedRect(42, 18, 138, 52, 5, 5, "F");
-    doc.addImage(logoUri, "JPEG", 47, 22, 128, 44);
+    doc.addImage(logoAsset.dataUri, logoAsset.format, 47, 22, 128, 44);
     titleX = 192;
   }
   doc.setTextColor(255, 255, 255);

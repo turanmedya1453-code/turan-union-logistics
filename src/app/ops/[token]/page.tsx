@@ -15,7 +15,11 @@ export const metadata = {
 export default async function EncryptedAdminPortalPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const hdrs = await headers();
-  const ip = hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() || hdrs.get("x-real-ip") || "127.0.0.1";
+  const ip =
+    hdrs.get("cf-connecting-ip")?.trim() ||
+    hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    hdrs.get("x-real-ip")?.trim() ||
+    "127.0.0.1";
 
   if (isIpBlocked(ip) || !isAdminIpAllowed(ip)) {
     notFound();

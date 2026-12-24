@@ -44,11 +44,11 @@ const DEFAULT_KNOWLEDGE_SEED = [
     question_tr: "Turan Union Yapay Zeka Asistanı neler yapabilir?",
     question_ru: "Чем может помочь ИИ-ассистент Turan Union?",
     answer_en:
-      "Hello! I'm the Turan Union Logistics Assistant. I can:\n• Calculate Standard, Express & Priority freight rates (e.g. \"950 miles, 32,000 lbs reefer\")\n• Look up an active shipment tracking ID\n• List active inventory in Trucks for Sale\n• Guide you to CDL-A Driver Careers, Cross-Border ACE/ACI customs, and Dispatch.",
+      "Hello! I'm the Turan Union Logistics Assistant. I operate exclusively for US domestic freight and can:\n• Calculate Standard, Express & Priority US freight rates (e.g. \"950 miles, 32,000 lbs reefer\")\n• Look up an active US shipment tracking ID\n• List active inventory in Trucks for Sale\n• Guide you to CDL-A Driver Careers, 48-state coverage, and Dispatch.",
     answer_tr:
-      "Merhaba! Ben Turan Union Lojistik Asistanıyım. Size şu konularda anında yardımcı olabilirim:\n• Navlun fiyat ve CO₂ tahmini (örn. \"1200 mil, 30000 lb frigo fiyat\")\n• Sevkiyat takip numarası sorgulama\n• Satılık Trucklar listesindeki aktif çekicileri listeleme\n• Şoför iş başvurusu (CDL-A), sınır ötesi gümrük ve iletişim bilgileri.",
+      "Merhaba! Ben Turan Union Lojistik Asistanıyım. Yalnızca ABD içi taşımacılıkta hizmet veriyoruz; size şu konularda anında yardımcı olabilirim:\n• Navlun fiyat ve CO₂ tahmini (örn. \"1200 mil, 30000 lb frigo fiyat\")\n• Sevkiyat takip numarası sorgulama\n• Satılık Trucklar listesindeki aktif çekicileri listeleme\n• Şoför iş başvurusu (CDL-A), ABD 48 eyalet kapsamı ve iletişim bilgileri.",
     answer_ru:
-      "Здравствуйте! Я ИИ-ассистент Turan Union Logistics. Я помогу вам:\n• Рассчитать ориентировочную стоимость и CO₂ (напр. \"950 миль 30000 фунтов\")\n• Проверить активный номер отслеживания груза\n• Показать актуальные тягачи в разделе «Грузовики на продажу»\n• Подсказать по вакансиям водителей CDL-A и таможенному оформлению ACE/ACI.",
+      "Здравствуйте! Я ИИ-ассистент Turan Union Logistics (внутренние перевозки исключительно по США). Я помогу вам:\n• Рассчитать ориентировочную стоимость и CO₂ (напр. \"950 миль 30000 фунтов\")\n• Проверить активный номер отслеживания груза по США\n• Показать актуальные тягачи в разделе «Грузовики на продажу»\n• Подсказать по вакансиям водителей CDL-A и доставке по 48 штатам США.",
     cta_label: "Get a Free Quote",
     cta_href: "/quote",
     priority: 40,
@@ -61,31 +61,31 @@ const DEFAULT_KNOWLEDGE_SEED = [
     question_tr: "Şoför iş başvurusu nasıl yapılır ve şartlar nelerdir?",
     question_ru: "Как подать заявку на работу водителем CDL-A?",
     answer_en:
-      "We are actively hiring experienced Class-A CDL OTR and Regional drivers for North American dry van and reefer lanes. Submit your online application with CDL details and experience directly on our Driver Careers page — our recruiting & safety team reviews every submission promptly.",
+      "We are actively hiring experienced Class-A CDL OTR and Regional drivers for US domestic dry van, flatbed, and reefer lanes across the 48 continental states. Submit your online application with CDL details and experience directly on our Driver Careers page — our recruiting & safety team reviews every submission promptly.",
     answer_tr:
-      "Kuzey Amerika dry van ve frigo (reefer) hatları için deneyimli Class-A CDL uzun yol ve bölgesel tır şoförleri arıyoruz. Ehliyet ve deneyim bilgilerinizi tek adımda online başvuru formumuzdan iletebilirsiniz; insan kaynakları ve güvenlik ekibimiz tüm başvuruları değerlendirir.",
+      "ABD içi 48 eyalet dry van, flatbed ve frigo (reefer) hatları için deneyimli Class-A CDL uzun yol ve bölgesel tır şoförleri arıyoruz. Ehliyet ve deneyim bilgilerinizi tek adımda online başvuru formumuzdan iletebilirsiniz; insan kaynakları ve güvenlik ekibimiz tüm başvuruları değerlendirir.",
     answer_ru:
-      "Мы принимаем заявки от водителей Class-A CDL на маршруты по Северной Америке (Dry Van и Reefer). Заполните онлайн-анкету на странице карьеры водителей — наш отдел безопасности оперативно рассмотрит заявку.",
+      "Мы принимаем заявки от водителей Class-A CDL на внутренние маршруты по 48 штатам США (Dry Van, Flatbed и Reefer). Заполните онлайн-анкету на странице карьеры водителей — наш отдел безопасности оперативно рассмотрит заявку.",
     cta_label: "Apply as a Driver",
     cta_href: "/careers/driver",
     priority: 85,
   },
   {
-    topic_key: "customs_cross_border",
-    category: "customs",
-    keywords: "customs,border,gumruk,gümrük,sinir,sınır,canada,kanada,mexico,meksika,ace,aci,usmca,таможня,граница",
-    question_en: "How are US–Canada and US–Mexico cross-border shipments handled?",
-    question_tr: "ABD–Kanada ve ABD–Meksika sınır ötesi gümrük işlemleri nasıl yönetilir?",
-    question_ru: "Как оформляются трансграничные перевозки США–Канада и США–Мексика?",
+    topic_key: "us_domestic_coverage",
+    category: "company_policy",
+    keywords: "customs,border,gumruk,gümrük,sinir,sınır,canada,kanada,mexico,meksika,international,uluslararası,uluslararasi,usa,america,amerika,states,eyalet,таможня,граница,сша,штаты",
+    question_en: "Do you operate only inside the United States or internationally?",
+    question_tr: "Sadece ABD içinde mi çalışıyorsunuz, yurt dışı veya sınır ötesi taşıma var mı?",
+    question_ru: "Вы работаете только внутри США или также за границей?",
     answer_en:
-      "For Cross-Border & International corridors (Detroit–Windsor, Buffalo, Laredo–Monterrey), Turan Union coordinates electronic ACE (US) and ACI (Canada) customs manifests prior to border arrival. Upload commercial invoices and USMCA documents in the Digital Document Center to minimize dwell time.",
+      "Turan Union Logistics operates strictly and exclusively within the United States (48 continental US states). We do NOT handle international, ocean/air, Canada, Mexico, or cross-border shipments. Our entire fleet focuses 100% on fast, reliable US interstate trucking.",
     answer_tr:
-      "ABD–Kanada ve ABD–Meksika sınır ötesi hatlarında (Detroit–Windsor, Buffalo, Laredo–Monterrey) sınır kapısına varıştan önce elektronik ACE (ABD) ve ACI (Kanada) gümrük beyannamelerini koordine ediyoruz. Ticari fatura ve USMCA belgelerinizi Dijital Doküman Merkezi üzerinden paylaşabilirsiniz.",
+      "Turan Union Logistics yalnızca Amerika Birleşik Devletleri (kıta ABD'si 48 eyalet) içinde hizmet vermektedir. Sınır ötesi (Kanada/Meksika) veya uluslararası taşımacılık hizmetimiz yoktur. Tüm filomuz %100 ABD içi karayolu taşımacılığına odaklanır.",
     answer_ru:
-      "На трансграничных коридорах США–Канада и США–Мексика мы заранее подаём электронные таможенные манифесты ACE (США) и ACI (Канада), а документы можно загрузить в Цифровой центр документов.",
-    cta_label: "Cross-Border Division",
-    cta_href: "/services/cross-border-transportation",
-    priority: 80,
+      "Turan Union Logistics работает строго и исключительно на территории США (все 48 континентальных штатов). Международные и трансграничные перевозки (Канада/Мексика) не выполняются — мы на 100% специализируемся на внутренних автоперевозках по США.",
+    cta_label: "View US Divisions",
+    cta_href: "/services",
+    priority: 88,
   },
   {
     topic_key: "carbon_epa",
@@ -112,11 +112,11 @@ const DEFAULT_KNOWLEDGE_SEED = [
     question_tr: "FTL, LTL, Frigo ve Depolama dahil hangi hizmetleri sunuyorsunuz?",
     question_ru: "Какие логистические услуги вы предоставляете?",
     answer_en:
-      "We operate 8 specialized divisions: Full Truckload (FTL), Less Than Truckload (LTL), Cross-Border Transportation, International Freight, Expedited Shipping, Dedicated Fleet Services, Warehousing & Distribution, and Last-Mile Delivery. As a rule of thumb: use LTL for 1–12 pallets under 15,000 lbs, and FTL for 13+ pallets or strict dock appointments.",
+      "We operate 8 US-domestic freight divisions across all 48 continental states: Full Truckload (FTL), Less Than Truckload (LTL), Temperature-Controlled Reefer Freight, Flatbed & Step-Deck Freight, Expedited Shipping, Dedicated Fleet Services, Warehousing & Distribution, and Last-Mile Delivery. As a rule of thumb: use LTL for 1–12 pallets under 15,000 lbs, and FTL for 13+ pallets or strict dock appointments.",
     answer_tr:
-      "8 uzman lojistik birimimiz bulunuyor: Komple Tır (FTL), Parsiyel (LTL), Sınır Ötesi Taşımacılık, Uluslararası Nakliye, Hızlı/Ekspres Taşıma, Özel Filo, Depolama & Dağıtım ve Son Kilometre Teslimat. Özetle 1–12 palet (<15.000 lb) için LTL, 13+ palet veya zaman hassas yükler için FTL önerilir.",
+      "Tamamı ABD içi 48 eyalette geçerli 8 uzman lojistik birimimiz bulunuyor: Komple Tır (FTL), Parsiyel (LTL), Isı Kontrollü Frigo (Reefer), Flatbed & Step-Deck, Hızlı/Ekspres Taşıma, Özel Filo, Depolama & Dağıtım ve Son Kilometre Teslimat. Özetle 1–12 palet (<15.000 lb) için LTL, 13+ palet veya zaman hassas yükler için FTL önerilir.",
     answer_ru:
-      "Мы работаем по 8 направлениям: FTL (полная загрузка), LTL (сборные грузы), трансграничные и международные перевозки, срочная доставка, выделенный автопарк, складская логистика и «последняя миля».",
+      "Мы работаем исключительно внутри США по 8 направлениям: FTL (полная загрузка), LTL (сборные грузы), рефрижераторные перевозки, открытые платформы Flatbed/Step-Deck, срочная доставка, выделенный автопарк, складская логистика и «последняя миля».",
     cta_label: "View All 8 Services",
     cta_href: "/services",
     priority: 70,
@@ -517,7 +517,7 @@ export async function generateAiAssistantReply(opts: {
       ? `Bu soruyu ekibimize ve eğitim merkezimize not ettim. Şu an size şu konularda anında yardımcı olabilirim:\n1. **Navlun Hesaplama:** *"1200 mil, 30000 lb frigo fiyat"*\n2. **Kargo Takibi:** Sevkiyat takip numaranızı doğrudan yazın\n3. **Satılık Trucklar:** *"Satılık çekici tır var mı?"*\n4. **Şoför İş Başvurusu** ve **7/24 İletişim** (${site.contact.phone}).`
       : lang === "ru"
         ? `Я передал этот вопрос в журнал обучения. Сейчас я могу сразу помочь с:\n1. Расчётом стоимости: *"950 миль 30000 фунтов"*\n2. Проверкой груза: введите номер отслеживания\n3. Каталогом тягачей, вакансиями CDL-A и контактами (${site.contact.phone}).`
-        : `I've logged this question for dispatcher training. Meanwhile, ask me to:\n1. Estimate freight rates & CO₂ (e.g. *"950 miles, 32,000 lbs reefer"*)\n2. Track a shipment by entering your tracking number\n3. Check **Trucks for Sale**, **CDL-A Driver Careers**, or **Cross-Border Customs**.`;
+        : `I've logged this question for dispatcher training. Meanwhile, ask me to:\n1. Estimate US freight rates & CO₂ (e.g. *"950 miles, 32,000 lbs reefer"*)\n2. Track a US shipment by entering your tracking number\n3. Check **Trucks for Sale**, **CDL-A Driver Careers**, or **48-State US Coverage**.`;
 
   return finish(fallback, "turan_fallback_logged", "unanswered", {
     label: lang === "tr" ? "İletişim Masasına Yaz" : lang === "ru" ? "Связаться с диспетчером" : "Contact Dispatch",

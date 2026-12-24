@@ -257,7 +257,7 @@ const adminActionSchema = z.discriminatedUnion("action", [
     image: z.string().default("/images/hero-semi-truck.jpg"),
     sla: z.string().default("99.4% Target SLA"),
     capacity: z.string().default("Up to 45,000 lbs"),
-    coverage: z.string().default("North America"),
+    coverage: z.string().default("All 48 US States"),
     active: z.boolean().default(true),
   }),
   z.object({

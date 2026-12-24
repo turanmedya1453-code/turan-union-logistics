@@ -54,10 +54,10 @@ export default function AiAssistantWidget() {
 
   const welcomeText =
     lang === "tr"
-      ? "Turan Union Yapay Zeka Lojistik Asistanı'na hoş geldiniz. Navlun fiyat tahmini, satılık tır envanteri, şoför iş başvurusu veya aktif sevkiyat takibi hakkında Türkçe, İngilizce veya Rusça sorabilirsiniz."
+      ? "Turan Union Yapay Zeka Lojistik Asistanı'na hoş geldiniz. Yalnızca ABD içi 48 eyalette verdiğimiz taşımacılık hizmetleri, navlun fiyat tahmini, satılık tır envanteri, şoför başvurusu veya kargo takibi hakkında sorabilirsiniz."
       : lang === "ru"
-        ? "Добро пожаловать в ИИ-ассистент Turan Union. Спрашивайте о расчёте фрахта, тягачах на продажу, вакансиях CDL-A или отслеживании груза."
-        : "Welcome to Turan Union AI Logistics Assistant. Ask me about freight rates, active Trucks for Sale, CDL-A driver careers, cross-border customs, or active shipment tracking.";
+        ? "Добро пожаловать в ИИ-ассистент Turan Union (перевозки только по США). Спрашивайте о расчёте фрахта, тягачах на продажу, вакансиях CDL-A или отслеживании груза."
+        : "Welcome to Turan Union AI Logistics Assistant. Ask me about US domestic freight rates, 48-state coverage, active Trucks for Sale, CDL-A driver careers, or active shipment tracking.";
 
   const quickPrompts =
     lang === "tr"

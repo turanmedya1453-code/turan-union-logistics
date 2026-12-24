@@ -180,9 +180,9 @@ const TRUCK_PHOTO_SLOTS: SlotMeta<TruckPhotoSlotKey>[] = [
   },
   {
     key: "fleetFlatbedImage",
-    titleTr: "Sınır Ötesi / Flatbed Tırı",
-    titleEn: "Cross-Border / Flatbed Truck Photo",
-    titleRu: "Международный тягач (Flatbed)",
+    titleTr: "Otoyol / Flatbed Tırı",
+    titleEn: "US Interstate / Flatbed Truck Photo",
+    titleRu: "Тягач для трассы / Flatbed (США)",
     whereTr: "/fleet Flatbed & Step-Deck kartı",
     whereEn: "/fleet Flatbed & Step-Deck card",
   },

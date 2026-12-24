@@ -67,8 +67,8 @@ export default function HomePage() {
             a: "Evet. Akıllı Navlun Hesaplayıcımız yapılandırılabilir tarife kurallarıyla Standard, Express ve Priority ücretlerini hesaplar ve PDF teklif üretir.",
           },
           {
-            q: "ABD–Kanada ve ABD–Meksika sınır ötesi gönderiler nasıl yönetilir?",
-            a: "Elektronik ACE ve ACI gümrük beyannamelerini sınır kapısına varıştan önce koordine ediyoruz.",
+            q: "Sadece ABD içinde mi taşıma yapıyorsunuz? Yurt dışı veya sınır ötesi hizmet var mı?",
+            a: "Turan Union Logistics yalnızca Amerika Birleşik Devletleri sınırları içinde (kıta ABD'si 48 eyalet) karayolu taşımacılığı hizmeti verir. Kanada, Meksika veya denizaşırı uluslararası taşımacılık yapılmaz.",
           },
         ]
       : lang === "ru"
@@ -82,8 +82,8 @@ export default function HomePage() {
               a: "Да. Калькулятор фрахта рассчитывает тарифы Standard, Express и Priority и экспортирует фирменный PDF.",
             },
             {
-              q: "Как организуются трансграничные перевозки США–Канада и США–Мексика?",
-              a: "Мы заранее оформляем электронные манифесты ACE и ACI до прибытия на границу.",
+              q: "Вы работаете только внутри США или доставляете за границу?",
+              a: "Мы работаем строго и исключительно на территории США (все 48 континентальных штатов). Международные и трансграничные перевозки не выполняются.",
             },
           ]
         : [
@@ -96,8 +96,8 @@ export default function HomePage() {
               a: "Yes. Our Smart Freight Cost Calculator computes Standard, Express, and Priority rates using configurable tariff rules and exports a formatted multi-tier PDF quotation.",
             },
             {
-              q: "How are cross-border US–Canada and US–Mexico shipments handled?",
-              a: "We coordinate electronic ACE and ACI customs manifests prior to border arrival, store commercial invoices and Bills of Lading in your Digital Document Center, and assign vetted cross-border tractors.",
+              q: "Do you operate strictly within the United States?",
+              a: "Yes. Turan Union Logistics Inc. serves only the 48 continental US states with domestic interstate trucking — we do not operate international or cross-border routes.",
             },
           ];
 
@@ -241,7 +241,7 @@ export default function HomePage() {
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#1769D2]" /> {tr("Digital BOL & POD Center")}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#1769D2]" /> {tr("Cross-Border Ready")}
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1769D2]" /> {tr("48-State US Coverage")}
               </span>
             </div>
           </div>
@@ -274,7 +274,7 @@ export default function HomePage() {
                   { icon: FileText, title: "PDF Quote & Document Center", desc: "Download formatted PDF quotations and manage Bills of Lading, PODs, and invoices online.", href: "/quote" },
                   { icon: Leaf, title: "Carbon Footprint Analytics", desc: "EPA SmartWay CO₂ estimates per shipment with aerodynamic and consolidation reduction paths.", href: "/quote#carbon" },
                   { icon: BarChart3, title: "Delivery Performance KPIs", desc: "Track on-time delivery rates, average transit metrics, and lane history in your Customer Portal.", href: "/tracking" },
-                  { icon: Clock, title: "24/7 AI Logistics Assistant", desc: "Instant answers on rate estimates, FTL vs. LTL sizing, customs readiness, and load lookups.", href: "/quote" },
+                  { icon: Clock, title: "24/7 AI Logistics Assistant", desc: "Instant answers on rate estimates, FTL vs. LTL sizing, US interstate coverage, and load lookups.", href: "/quote" },
                   { icon: Truck, title: "Mobile Driver POD Portal", desc: "Drivers capture digital recipient signatures, photos, and permission-gated location updates.", href: "/careers" },
                   { icon: ShieldCheck, title: "ELD & Carrier API Ready", desc: "Authenticated webhook architecture ready for Samsara, Motive, and enterprise ERP integration.", href: "/tracking" },
                 ].map((feat, idx) => (
@@ -371,7 +371,7 @@ export default function HomePage() {
 
               <div className="mt-6 enterprise-card rounded-2xl overflow-hidden divide-y divide-[#DCE8F5]">
                 {[
-                  { icon: ShieldCheck, title: "Company Certifications", body: "USDOT / MC Authority #, C-TPAT Tier Status, and SmartWay Carrier Certification IDs placeholder." },
+                  { icon: ShieldCheck, title: "Company Certifications", body: "USDOT / MC Authority #, FMCSA Safety Rating, and SmartWay Carrier Certification IDs placeholder." },
                   { icon: Lock, title: "Cargo & Liability Insurance", body: "Primary Auto Liability & Motor Truck Cargo policy certificate slot." },
                   { icon: Building2, title: "Safety & Fleet Standards", body: "FMCSA HOS ELD compliance and preventive inspection schedules." },
                 ].map((row) => (

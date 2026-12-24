@@ -33,11 +33,11 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Turan Union Logistics Inc | Enterprise Trucking & Global Freight",
+    default: "Turan Union Logistics Inc | Enterprise US Trucking & Domestic Freight",
     template: "%s | Turan Union Logistics Inc",
   },
   description:
-    "Reliable Freight. Intelligent Logistics. Global Connections. Enterprise FTL, LTL, Cross-Border, Warehousing, and Real-Time Shipment Intelligence.",
+    "Reliable Freight. Intelligent Logistics. Coast-to-Coast USA. Enterprise US-domestic FTL, LTL, Temperature-Controlled Reefer, Flatbed, Warehousing, and Real-Time Shipment Intelligence.",
   icons: {
     icon: "/api/brand-assets/favicon",
     apple: "/api/brand-assets/favicon",

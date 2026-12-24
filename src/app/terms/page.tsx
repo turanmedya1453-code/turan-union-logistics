@@ -18,7 +18,7 @@ export default function TermsPage() {
           },
           {
             h: "3. Yük Sorumluluğu ve Geçerli Hukuk (Yer Tutucu)",
-            p: "Standart taşıyıcı yük sorumluluk limitleri, sınır ötesi gümrük sorumlulukları ve yetkili mahkeme hükümleri ticari lansman öncesinde şirket hukuk danışmanınızca güncellenmelidir.",
+            p: "ABD içi standart taşıyıcı yük sorumluluk limitleri, FMCSA uyumluluk şartları ve yetkili ABD mahkemesi hükümleri ticari lansman öncesinde şirket hukuk danışmanınızca güncellenmelidir.",
           },
         ]
       : lang === "ru"
@@ -33,7 +33,7 @@ export default function TermsPage() {
             },
             {
               h: "3. Ответственность перевозчика (шаблон)",
-              p: "Лимиты ответственности перевозчика, условия таможенного оформления и применимое право должны быть утверждены вашим юридическим отделом перед коммерческим запуском.",
+              p: "Лимиты ответственности перевозчика на внутренних рейсах США, условия FMCSA и применимое право США должны быть утверждены вашим юридическим отделом перед коммерческим запуском.",
             },
           ]
         : [
@@ -47,7 +47,7 @@ export default function TermsPage() {
             },
             {
               h: "3. Cargo Liability & Governing Law Placeholder",
-              p: "Standard motor carrier cargo liability limits, cross-border customs broker responsibilities, and governing jurisdiction clauses should be reviewed and inserted by your corporate transportation counsel before commercial launch.",
+              p: "Standard US domestic motor carrier cargo liability limits, FMCSA interstate carrier responsibilities, and governing US jurisdiction clauses should be reviewed and inserted by your corporate transportation counsel before commercial launch.",
             },
           ];
 

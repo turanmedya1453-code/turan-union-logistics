@@ -35,11 +35,11 @@ export function ensureSeeded(): { initialAdminToken?: string } {
     );
 
     db.prepare(`INSERT INTO pricing_rules (rule_key, label, base_rate_per_mile, min_charge, fuel_surcharge_pct, express_multiplier, priority_multiplier, reefer_surcharge_pct, hazmat_surcharge_pct) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
-      "default_north_america", "North America & Cross-Border Standard Tariff", 2.65, 650, 18.5, 1.28, 1.58, 16.0, 22.0
+      "default_north_america", "US Nationwide Standard Tariff", 2.65, 650, 18.5, 1.28, 1.58, 16.0, 22.0
     );
 
     const insertBlog = db.prepare(`INSERT INTO blog_posts (slug, title, category, excerpt, content, image_url, author, published) VALUES (?, ?, ?, ?, ?, ?, ?, 1)`);
-    insertBlog.run("cross-border-customs-readiness-2027", "Preparing Supply Chains for Faster US–Canada–Mexico Cross-Border Freight", "Cross-Border", "How pre-cleared ACE/ACI electronic manifests and bonded carrier corridors cut border dwell times.", "Modern cross-border trucking depends on synchronized customs data hours before a tractor reaches the port of entry.", "/images/cross-border-corridor.jpg", "Turan Union Trade Compliance Desk");
+    insertBlog.run("us-interstate-capacity-readiness-2027", "Preparing US Supply Chains for Faster Coast-to-Coast Interstate Freight", "Operations", "How pre-scheduled dock windows, ELD telemetry, and dedicated US lane corridors reduce transit dwell times.", "Modern US interstate trucking depends on synchronized dispatch telemetry hours before a tractor reaches a distribution facility.", "/images/cross-border-corridor.jpg", "Turan Union Dispatch Operations Desk");
     insertBlog.run("reducing-scope-3-freight-emissions", "Measuring and Reducing Scope 3 Freight Emissions Without Slowing Transit", "Sustainability", "Practical steps enterprise shippers can take using route consolidation, aerodynamic tractors, and CO₂ telemetry.", "Supply chain leaders are increasingly required to quantify Scope 3 transportation emissions per ton-mile.", "/images/hero-semi-truck.jpg", "Turan Union Sustainability Team");
     insertBlog.run("cold-chain-integrity-reefer-telemetry", "Continuous Cold-Chain Integrity: Multi-Zone Reefer Telemetry Standards", "Cold Chain", "Ensuring uninterrupted thermal compliance for pharmaceuticals, biologics, and food distribution.", "Maintaining strict thermal bands across multi-day interstate routes demands continuous two-way trailer telemetry.", "/images/reefer-cold-chain.jpg", "Fleet Engineering Desk");
 
@@ -100,11 +100,132 @@ export function ensureSeeded(): { initialAdminToken?: string } {
     db.prepare(`INSERT INTO campaigns (title, badge_text, description, cta_label, cta_href, discount_pct, active) VALUES (?, ?, ?, ?, ?, ?, 1)`).run(
       "Q1 Dedicated Corridor Capacity Program",
       "ENTERPRISE CAMPAIGN",
-      "Lock in dedicated 53' Dry Van & Cross-Border lane rates with priority dispatch SLA.",
+      "Lock in dedicated 53' Dry Van & US Interstate lane rates with priority dispatch SLA.",
       "Calculate Corridor Rate",
       "/quote",
       0
     );
+  }
+
+  // Idempotent migration converting existing live DB copy & services strictly to US-domestic only
+  const usDomesticMigrated = db.prepare("SELECT value FROM system_settings WHERE key = 'migration_us_domestic_only_v1'").get();
+  if (!usDomesticMigrated) {
+    try {
+      const siteRow = db.prepare("SELECT value_json FROM site_config WHERE key = 'main'").get() as
+        | { value_json: string }
+        | undefined;
+      if (siteRow?.value_json) {
+        const parsedCfg = JSON.parse(siteRow.value_json);
+        let changed = false;
+        if (parsedCfg?.hero?.subheadline === "Reliable Freight. Intelligent Logistics. Global Connections.") {
+          parsedCfg.hero.subheadline = DEFAULT_SITE_CONFIG.hero.subheadline;
+          changed = true;
+        }
+        if (
+          typeof parsedCfg?.contact?.utilityNotice === "string" &&
+          (/cross-border/i.test(parsedCfg.contact.utilityNotice) ||
+            /north american/i.test(parsedCfg.contact.utilityNotice))
+        ) {
+          parsedCfg.contact.utilityNotice = DEFAULT_SITE_CONFIG.contact.utilityNotice;
+          changed = true;
+        }
+        if (changed) {
+          db.prepare("UPDATE site_config SET value_json = ?, updated_at = datetime('now') WHERE key = 'main'").run(
+            JSON.stringify(parsedCfg)
+          );
+        }
+      }
+
+      const replaceServiceBySlug = (oldSlugs: string[], s: (typeof SERVICES_CATALOG)[number]) => {
+        for (const oldSlug of oldSlugs) {
+          const existing = db.prepare("SELECT id FROM managed_services WHERE slug = ?").get(oldSlug) as
+            | { id: number }
+            | undefined;
+          if (existing) {
+            db.prepare(`
+              UPDATE managed_services
+              SET slug = ?, title = ?, short_title = ?, tagline = ?, description = ?, image = ?, sla = ?, capacity = ?, coverage = ?, ideal_for_json = ?, features_json = ?, equipment_json = ?, updated_at = datetime('now')
+              WHERE id = ?
+            `).run(
+              s.slug,
+              s.title,
+              s.shortTitle,
+              s.tagline,
+              s.description,
+              s.image,
+              s.sla,
+              s.capacity,
+              s.coverage,
+              JSON.stringify(s.idealFor),
+              JSON.stringify(s.features),
+              JSON.stringify(s.equipment),
+              existing.id
+            );
+            return;
+          }
+        }
+      };
+
+      const reeferSvc = SERVICES_CATALOG.find((s) => s.slug === "temperature-controlled");
+      const flatbedSvc = SERVICES_CATALOG.find((s) => s.slug === "flatbed-heavy-haul");
+      if (reeferSvc) replaceServiceBySlug(["cross-border", "cross-border-transportation"], reeferSvc);
+      if (flatbedSvc) replaceServiceBySlug(["international-freight"], flatbedSvc);
+
+      for (const slug of ["full-truckload", "less-than-truckload", "expedited-shipping", "dedicated-fleet", "warehousing-distribution", "last-mile-delivery"]) {
+        const spec = SERVICES_CATALOG.find((s) => s.slug === slug);
+        if (spec) {
+          db.prepare(`
+            UPDATE managed_services
+            SET tagline = ?, description = ?, sla = ?, capacity = ?, coverage = ?, ideal_for_json = ?, features_json = ?, equipment_json = ?, updated_at = datetime('now')
+            WHERE slug = ?
+          `).run(
+            spec.tagline,
+            spec.description,
+            spec.sla,
+            spec.capacity,
+            spec.coverage,
+            JSON.stringify(spec.idealFor),
+            JSON.stringify(spec.features),
+            JSON.stringify(spec.equipment),
+            slug
+          );
+        }
+      }
+
+      db.prepare(`
+        UPDATE campaigns
+        SET description = 'Lock in dedicated 53'' Dry Van & US Interstate lane rates with priority dispatch SLA.'
+        WHERE description LIKE '%Cross-Border%' OR description LIKE '%cross-border%'
+      `).run();
+
+      db.prepare(`
+        UPDATE blog_posts
+        SET slug = 'us-interstate-capacity-readiness-2027',
+            title = 'Preparing US Supply Chains for Faster Coast-to-Coast Interstate Freight',
+            category = 'Operations',
+            excerpt = 'How pre-scheduled dock windows, ELD telemetry, and dedicated US lane corridors reduce transit dwell times.',
+            content = 'Modern US interstate trucking depends on synchronized dispatch telemetry hours before a tractor reaches a distribution facility.',
+            author = 'Turan Union Dispatch Operations Desk'
+        WHERE slug = 'cross-border-customs-readiness-2027'
+      `).run();
+
+      db.prepare(`
+        UPDATE pricing_rules
+        SET label = 'US Nationwide Standard Tariff'
+        WHERE rule_key = 'default_north_america'
+      `).run();
+
+      db.prepare(`
+        DELETE FROM ai_knowledge_base
+        WHERE topic_key IN ('customs_cross_border', 'greeting_help', 'driver_careers', 'services_ftl_ltl')
+      `).run();
+
+      db.prepare(
+        "INSERT OR REPLACE INTO system_settings (key, value, updated_at) VALUES ('migration_us_domestic_only_v1', '1', datetime('now'))"
+      ).run();
+    } catch {
+      // non-fatal
+    }
   }
 
   // Cryptographic portal route hashes

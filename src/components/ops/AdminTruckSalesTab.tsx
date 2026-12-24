@@ -83,7 +83,7 @@ const FLEET_PHOTO_PRESETS = [
   { label: "Class-8 Highway Tractor", path: "/images/hero-semi-truck.jpg" },
   { label: "Fleet Yard Tractor", path: "/images/fleet-terminal.jpg" },
   { label: "Reefer Combo Unit", path: "/images/reefer-cold-chain.jpg" },
-  { label: "Cross-Border Hauler", path: "/images/cross-border-corridor.jpg" },
+  { label: "US Interstate Hauler", path: "/images/cross-border-corridor.jpg" },
 ];
 
 export default function AdminTruckSalesTab({ adminToken, listings, postAction }: AdminTruckSalesTabProps) {

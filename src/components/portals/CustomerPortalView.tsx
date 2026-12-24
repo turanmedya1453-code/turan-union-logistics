@@ -193,7 +193,6 @@ export default function CustomerPortalView() {
               <form onSubmit={handleDocumentUpload} className="space-y-4">
                 <select value={docType} onChange={(e) => setDocType(e.target.value as typeof docType)} className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#D4E4F7] bg-white">
                   <option value="BOL">BOL</option>
-                  <option value="Customs">Customs</option>
                   <option value="POD">POD</option>
                   <option value="Insurance">Insurance</option>
                   <option value="Invoice">Invoice</option>

@@ -41,7 +41,7 @@ export default function AdminSiteCmsTab({
     image: "/images/hero-semi-truck.jpg",
     sla: "99.4% Target SLA",
     capacity: "Up to 45,000 lbs",
-    coverage: "North America",
+    coverage: "All 48 US States",
     active: true,
   });
 
@@ -288,7 +288,7 @@ export default function AdminSiteCmsTab({
           onSubmit={async (e) => {
             e.preventDefault();
             await postAction({ action: "upsert_service", ...svcForm }, "Service saved.");
-            setSvcForm({ id: undefined, slug: "", title: "", shortTitle: "", tagline: "", description: "", image: "/images/hero-semi-truck.jpg", sla: "99.4% Target SLA", capacity: "Up to 45,000 lbs", coverage: "North America", active: true });
+            setSvcForm({ id: undefined, slug: "", title: "", shortTitle: "", tagline: "", description: "", image: "/images/hero-semi-truck.jpg", sla: "99.4% Target SLA", capacity: "Up to 45,000 lbs", coverage: "All 48 US States", active: true });
           }}
           className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-[#F4F8FC] p-4 rounded-xl border border-[#DCE8F5]"
         >

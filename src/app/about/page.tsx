@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "About Us",
-  description: "Learn about Turan Union Logistics, our enterprise freight architecture, safety governance, and cross-border network.",
+  description: "Learn about Turan Union Logistics, our enterprise US-domestic freight architecture, safety governance, and 48-state interstate network.",
 };
 
 export default function AboutPage() {
@@ -23,7 +23,7 @@ export default function AboutPage() {
               <T>Built for Modern Enterprise Supply Chains.</T>
             </h1>
             <p className="text-base text-[#202B38]/75 mt-4 leading-relaxed">
-              <T>Enterprise freight transportation, cross-border coordination, and real-time logistics intelligence built on safety, transparency, and operational precision.</T>
+              <T>Enterprise US domestic freight transportation, interstate fleet coordination, and real-time logistics intelligence built on safety, transparency, and operational precision.</T>
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/services" className="px-5 py-3 rounded-xl blue-accent-gradient text-white text-sm font-bold shadow-sm">
@@ -47,7 +47,7 @@ export default function AboutPage() {
           {[
             { icon: ShieldCheck, title: "Safety & Fleet Standards", desc: "ELD & Carrier API Ready" },
             { icon: Cpu, title: "Interactive Route Intelligence", desc: "Corridor distance, travel duration, checkpoint visibility, and disruption feed readiness." },
-            { icon: Globe2, title: "Cross-Border Transportation", desc: "Seamless US–Canada–Mexico freight corridors backed by pre-cleared customs orchestration." },
+            { icon: Globe2, title: "48-State US Coverage", desc: "Dedicated coast-to-coast US interstate freight corridors connecting major domestic manufacturing and distribution hubs." },
             { icon: Award, title: "Delivery Performance KPIs", desc: "Track on-time delivery rates, average transit metrics, and lane history in your Customer Portal." },
           ].map((pillar) => (
             <div key={pillar.title} className="enterprise-card rounded-2xl p-6">

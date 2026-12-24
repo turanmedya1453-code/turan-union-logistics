@@ -144,7 +144,7 @@ export default function HeroTruckStage({ heroImage = "/images/hero-semi-truck.jp
               {arrived ? tr("Unit Positioned") : tr("Arriving")}
             </span>
           </div>
-          <div className="text-sm font-bold text-[#102B50]">{tr("North American & Cross-Border Lanes")}</div>
+          <div className="text-sm font-bold text-[#102B50]">{tr("All 48 US Continental Lanes")}</div>
           <p className="text-xs text-[#202B38]/70 mt-1">
             {tr("Live milestone tracking, EPA CO₂ analytics, and digital POD verification.")}
           </p>

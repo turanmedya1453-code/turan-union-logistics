@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Our Services",
   description:
-    "Explore FTL, LTL, Cross-Border, International Freight, Expedited Shipping, Dedicated Fleet, Warehousing & Distribution, and Last-Mile Delivery.",
+    "Explore US-domestic FTL, LTL, Temperature-Controlled Reefer, Flatbed & Step-Deck, Expedited Shipping, Dedicated Fleet, Warehousing & Distribution, and Last-Mile Delivery.",
 };
 
 export default function ServicesPage() {

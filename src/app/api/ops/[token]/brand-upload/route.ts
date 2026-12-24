@@ -21,7 +21,7 @@ const BUILTIN_GALLERY = [
   { label: "Filo Terminali", url: "/images/fleet-terminal.jpg", builtIn: true },
   { label: "Reefer Soğuk Zincir Tır", url: "/images/reefer-cold-chain.jpg", builtIn: true },
   { label: "Last-Mile Kamyonet", url: "/images/last-mile-delivery.jpg", builtIn: true },
-  { label: "Sınır Ötesi Koridor Tır", url: "/images/cross-border-corridor.jpg", builtIn: true },
+  { label: "Otoyol / Flatbed Tır", url: "/images/cross-border-corridor.jpg", builtIn: true },
   { label: "Lojistik Depo", url: "/images/warehouse-distribution.jpg", builtIn: true },
 ];
 

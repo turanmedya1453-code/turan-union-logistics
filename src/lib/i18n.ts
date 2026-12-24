@@ -7,9 +7,13 @@ export interface TranslationEntry {
 
 export const DICT: Record<string, TranslationEntry> = {
   // Brand & Top Bar
+  "24/7 US Nationwide Interstate Dispatch Desk": {
+    tr: "7/24 ABD İçi Eyaletler Arası Dispeç Masası",
+    ru: "Круглосуточная диспетчерская по всем штатам США",
+  },
   "24/7 North American & Cross-Border Dispatch Desk": {
-    tr: "7/24 Kuzey Amerika ve Sınır Ötesi Dispeç Masası",
-    ru: "Круглосуточный диспетчерский центр по Северной Америке и международным перевозкам",
+    tr: "7/24 ABD İçi Eyaletler Arası Dispeç Masası",
+    ru: "Круглосуточная диспетчерская по всем штатам США",
   },
   "ELD & Carrier API Ready": {
     tr: "ELD ve Taşıyıcı API Hazır",
@@ -18,7 +22,8 @@ export const DICT: Record<string, TranslationEntry> = {
   "Driver Portal": { tr: "Sürücü Portalı", ru: "Портал водителя" },
   "Customer Login": { tr: "Müşteri Girişi", ru: "Вход для клиентов" },
   "Enterprise Logistics": { tr: "Kurumsal Lojistik", ru: "Корпоративная логистика" },
-  "International Logistics": { tr: "Uluslararası Lojistik", ru: "Международная логистика" },
+  "US Domestic Logistics": { tr: "ABD İçi Lojistik", ru: "Логистика по США" },
+  "International Logistics": { tr: "ABD İçi Lojistik", ru: "Логистика по США" },
 
   // Navigation
   "Home": { tr: "Ana Sayfa", ru: "Главная" },
@@ -36,9 +41,9 @@ export const DICT: Record<string, TranslationEntry> = {
   "Driver Login": { tr: "Sürücü Girişi", ru: "Вход для водителей" },
 
   // Footer
-  "Enterprise freight transportation, cross-border coordination, and real-time logistics intelligence built on safety, transparency, and operational precision.": {
-    tr: "Güvenlik, şeffaflık ve operasyonel hassasiyet üzerine kurulu kurumsal yük taşımacılığı, sınır ötesi koordinasyon ve gerçek zamanlı lojistik zekası.",
-    ru: "Корпоративные грузоперевозки, трансграничная координация и логистическая аналитика в реальном времени на базе безопасности, прозрачности и операционной точности.",
+  "Enterprise US domestic freight transportation, interstate fleet coordination, and real-time logistics intelligence built on safety, transparency, and operational precision.": {
+    tr: "Güvenlik, şeffaflık ve operasyonel hassasiyet üzerine kurulu ABD içi kurumsal yük taşımacılığı, eyaletler arası filo koordinasyonu ve gerçek zamanlı lojistik zekası.",
+    ru: "Корпоративные грузоперевозки по США, межштатная координация автопарка и логистическая аналитика в реальном времени на базе безопасности, прозрачности и операционной точности.",
   },
   "Authority & DOT Profile Placeholder Ready": {
     tr: "Yetki ve DOT Profil Alanı Hazır",
@@ -87,9 +92,13 @@ export const DICT: Record<string, TranslationEntry> = {
     tr: "İşinizi İleriye Taşıyoruz.",
     ru: "Двигаем ваш бизнес вперёд.",
   },
+  "Reliable Freight. Intelligent Logistics. Coast-to-Coast USA.": {
+    tr: "Güvenilir Taşımacılık. Akıllı Lojistik. ABD Genelinde Hizmet.",
+    ru: "Надёжные грузы. Интеллектуальная логистика. По всей территории США.",
+  },
   "Reliable Freight. Intelligent Logistics. Global Connections.": {
-    tr: "Güvenilir Taşımacılık. Akıllı Lojistik. Küresel Bağlantılar.",
-    ru: "Надёжные грузы. Интеллектуальная логистика. Глобальные связи.",
+    tr: "Güvenilir Taşımacılık. Akıllı Lojistik. ABD Genelinde Hizmet.",
+    ru: "Надёжные грузы. Интеллектуальная логистика. По всей территории США.",
   },
   "Enter Tracking ID (e.g. TU-2026-XXXXX)": {
     tr: "Takip Numarası Girin (örn. TU-2026-XXXXX)",
@@ -99,13 +108,17 @@ export const DICT: Record<string, TranslationEntry> = {
   "Track Your Shipment": { tr: "Kargonuzu Takip Edin", ru: "Отследить ваш груз" },
   "Instant PDF Quotes": { tr: "Anında PDF Teklifler", ru: "Мгновенные PDF-расчёты" },
   "Digital BOL & POD Center": { tr: "Dijital Konşimento ve Teslimat Merkezi", ru: "Цифровой центр BOL и POD" },
-  "Cross-Border Ready": { tr: "Sınır Ötesi Hazır", ru: "Готовность к трансграничным рейсам" },
+  "48-State US Coverage": { tr: "48 Eyalette ABD İçi Hizmet", ru: "Покрытие 48 штатов США" },
   "Replay Arrival": { tr: "Gelişi Tekrar Oynat", ru: "Повторить прибытие" },
   "Corridor Intelligence": { tr: "Koridor Zekası", ru: "Аналитика коридора" },
   "Unit Positioned": { tr: "Araç Konumlandı", ru: "Тягач на позиции" },
+  "All 48 US Continental Lanes": {
+    tr: "Tüm Kıta ABD 48 Eyalet Hatları",
+    ru: "Все 48 континентальных штатов США",
+  },
   "North American & Cross-Border Lanes": {
-    tr: "Kuzey Amerika ve Sınır Ötesi Hatlar",
-    ru: "Маршруты по Северной Америке и за рубеж",
+    tr: "Tüm Kıta ABD 48 Eyalet Hatları",
+    ru: "Все 48 континентальных штатов США",
   },
   "Live milestone tracking, EPA CO₂ analytics, and digital POD verification.": {
     tr: "Canlı aşama takibi, EPA CO₂ analizi ve dijital teslimat (POD) doğrulaması.",
@@ -187,9 +200,9 @@ export const DICT: Record<string, TranslationEntry> = {
     ru: "Отслеживайте процент своевременных доставок, среднее время в пути и историю маршрутов в портале клиента.",
   },
   "24/7 AI Logistics Assistant": { tr: "7/24 Yapay Zeka Lojistik Asistanı", ru: "ИИ-ассистент логистики 24/7" },
-  "Instant answers on rate estimates, FTL vs. LTL sizing, customs readiness, and load lookups.": {
-    tr: "Fiyat tahminleri, FTL/LTL seçimi, gümrük hazırlığı ve yük sorgulama konularında anında yanıtlar.",
-    ru: "Мгновенные ответы по расчёту ставок, выбору FTL/LTL, таможенному оформлению и статусу грузов.",
+  "Instant answers on rate estimates, FTL vs. LTL sizing, US interstate coverage, and load lookups.": {
+    tr: "Fiyat tahminleri, FTL/LTL seçimi, ABD eyaletler arası kapsam ve yük sorgulama konularında anında yanıtlar.",
+    ru: "Мгновенные ответы по расчёту ставок, выбору FTL/LTL, маршрутам по США и статусу грузов.",
   },
   "Mobile Driver POD Portal": { tr: "Mobil Sürücü POD Portalı", ru: "Мобильный портал водителя POD" },
   "Drivers capture digital recipient signatures, photos, and permission-gated location updates.": {
@@ -209,45 +222,49 @@ export const DICT: Record<string, TranslationEntry> = {
   "View Specs & Quote": { tr: "Detay ve Teklif Al", ru: "Детали и расчёт" },
   "Full Truckload (FTL)": { tr: "Komple Tır Taşımacılığı (FTL)", ru: "Полная загрузка фуры (FTL)" },
   "Less Than Truckload (LTL)": { tr: "Parsiyel Yük Taşımacılığı (LTL)", ru: "Сборные грузы (LTL)" },
-  "Cross-Border Transportation": { tr: "Sınır Ötesi Taşımacılık", ru: "Трансграничные перевозки" },
-  "International Freight": { tr: "Uluslararası Nakliye", ru: "Международные грузоперевозки" },
+  "Temperature-Controlled Reefer Freight": { tr: "Isı Kontrollü Frigo (Reefer) Taşımacılığı", ru: "Рефрижераторные перевозки (Reefer)" },
+  "Flatbed & Step-Deck Freight": { tr: "Flatbed & Step-Deck Taşımacılığı", ru: "Перевозки на платформах Flatbed / Step-Deck" },
   "Expedited Shipping": { tr: "Ekspres / Acil Taşımacılık", ru: "Срочная экспресс-доставка" },
   "Dedicated Fleet Services": { tr: "Özel Tahsisli Filo Hizmetleri", ru: "Выделенный автопарк" },
   "Warehousing & Distribution": { tr: "Depolama ve Dağıtım", ru: "Складирование и дистрибуция" },
   "Last-Mile Delivery": { tr: "Son Kilometre Teslimatı", ru: "Доставка последней мили" },
 
   // Service Taglines
-  "Dedicated 53-foot capacity with direct point-to-point transit and zero intermediate re-handling.": {
-    tr: "Ara aktarma olmadan noktadan noktaya doğrudan transit sağlayan özel 53 ft treyler kapasitesi.",
-    ru: "Выделенная 53-футовая фура с прямой доставкой от двери до двери без промежуточной перегрузки.",
+  "Dedicated 53-foot capacity with direct point-to-point US transit and zero intermediate re-handling.": {
+    tr: "Ara aktarma olmadan ABD içi noktadan noktaya doğrudan transit sağlayan özel 53 ft treyler kapasitesi.",
+    ru: "Выделенная 53-футовая фура с прямой доставкой по США от двери до двери без перегрузки.",
   },
-  "Cost-optimized consolidated freight for shipments from 1 to 12 pallets.": {
-    tr: "1 ila 12 palet arası gönderiler için maliyet optimizasyonlu birleştirilmiş parsiyel taşımacılık.",
-    ru: "Экономичная консолидированная доставка для партий от 1 до 12 паллет.",
+  "Cost-optimized consolidated US freight for shipments from 1 to 12 pallets.": {
+    tr: "ABD içi 1 ila 12 palet arası gönderiler için maliyet optimizasyonlu birleştirilmiş parsiyel taşımacılık.",
+    ru: "Экономичная консолидированная доставка по США для партий от 1 до 12 паллет.",
   },
-  "Seamless US–Canada–Mexico freight corridors backed by pre-cleared customs orchestration.": {
-    tr: "Ön onaylı gümrük koordinasyonu ile kesintisiz ABD–Kanada–Meksika yük koridorları.",
-    ru: "Бесперебойные маршруты США–Канада–Мексика с предварительным таможенным оформлением.",
+  "Multi-zone refrigerated & frozen US highway corridors with continuous thermal telemetry.": {
+    tr: "Sürekli ısı telemetrili çok bölgeli soğutmalı ve dondurulmuş ABD otoyol taşımacılığı.",
+    ru: "Мультизонные рефрижераторные коридоры по США с непрерывной телеметрией температуры.",
   },
-  "Integrated port drayage, ocean/air multimodal coordination, and inland final delivery.": {
-    tr: "Entegre liman konteyner taşıması, deniz/hava multimodal koordinasyonu ve iç hat teslimatı.",
-    ru: "Интегрированный портовый вывоз, морская/авиа мультимодальная координация и доставка до склада.",
+  "Open-deck 48ft & 53ft US interstate capacity for construction, steel, and industrial equipment.": {
+    tr: "İnşaat, çelik ve endüstriyel ekipmanlar için ABD içi 48 ft & 53 ft açık kasa taşımacılığı.",
+    ru: "Открытые платформы 48 и 53 фута по США для стройматериалов, стали и тяжелой техники.",
   },
-  "Team-driver non-stop hot-shot & air-ride freight for mission-critical deadlines.": {
-    tr: "Kritik teslim tarihleri için çift sürücülü kesintisiz ekspres ve havalı süspansiyonlu taşımacılık.",
-    ru: "Безостановочная доставка парными экипажами на пневмоподвеске для критических сроков.",
+  "Team-driver non-stop US hot-shot & air-ride freight for mission-critical deadlines.": {
+    tr: "Kritik teslim tarihleri için ABD içi çift sürücülü kesintisiz ekspres ve havalı süspansiyonlu taşımacılık.",
+    ru: "Безостановочная доставка по США парными экипажами на пневмоподвеске для критических сроков.",
   },
-  "Private-fleet capacity, reliability, and branding without capital depreciation or HR risk.": {
-    tr: "Sermaye yıpranması veya İK riski olmadan size özel filo kapasitesi, güvenilirlik ve kurumsal görünüm.",
-    ru: "Мощности частного автопарка, надёжность и брендинг без капитальных затрат и кадровых рисков.",
+  "Private-fleet US capacity, reliability, and branding without capital depreciation or HR risk.": {
+    tr: "Sermaye yıpranması veya İK riski olmadan ABD genelinde size özel filo kapasitesi ve güvenilirlik.",
+    ru: "Мощности частного автопарка в США и надёжность без капитальных затрат и кадровых рисков.",
   },
-  "High-bay strategic fulfillment, cross-docking, and inventory visibility at key freight gateways.": {
-    tr: "Ana yük merkezlerinde yüksek raflı stratejik depolama, çapraz sevkiyat (cross-dock) ve stok görünürlüğü.",
-    ru: "Стратегический фулфилмент, кросс-докинг и контроль запасов на ключевых грузовых узлах.",
+  "High-bay strategic fulfillment, cross-docking, and inventory visibility at key US freight hubs.": {
+    tr: "ABD'nin ana yük merkezlerinde yüksek raflı stratejik depolama, çapraz sevkiyat ve stok görünürlüğü.",
+    ru: "Стратегический фулфилмент, кросс-докинг и контроль запасов на ключевых хабах США.",
   },
-  "Precision urban final-mile distribution with scheduled dock windows and instant digital POD.": {
-    tr: "Planlı rampa saatleri ve anında dijital teslimat kanıtı (POD) ile hassas şehir içi son kilometre dağıtımı.",
-    ru: "Точная городская доставка последней мили по согласованным окнам и с мгновенным цифровым POD.",
+  "Precision urban US final-mile distribution with scheduled dock windows and instant digital POD.": {
+    tr: "ABD şehir içi planlı rampa saatleri ve anında dijital teslimat kanıtı (POD) ile son kilometre dağıtımı.",
+    ru: "Точная городская доставка последней мили в США по согласованным окнам с цифровым POD.",
+  },
+  "Dedicated coast-to-coast US interstate freight corridors connecting major domestic manufacturing and distribution hubs.": {
+    tr: "ABD'nin doğusundan batısına tüm ana üretim ve dağıtım merkezlerini birbirine bağlayan eyaletler arası yük koridorları.",
+    ru: "Межштатные грузовые коридоры по всей территории США от побережья до побережья.",
   },
 
   // Trust & Transparency

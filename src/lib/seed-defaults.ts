@@ -35,7 +35,7 @@ export const DEFAULT_SITE_CONFIG = {
   hero: {
     badge: "ENTERPRISE FREIGHT & SUPPLY CHAIN PLATFORM",
     headline: "Moving Your Business Forward.",
-    subheadline: "Reliable Freight. Intelligent Logistics. Global Connections.",
+    subheadline: "Reliable Freight. Intelligent Logistics. Coast-to-Coast USA.",
     heroImage: "/images/hero-semi-truck.jpg",
     primaryCtaLabel: "Get a Free Quote",
     primaryCtaHref: "/quote",
@@ -46,7 +46,7 @@ export const DEFAULT_SITE_CONFIG = {
     hqAddress: "1912 Columbia Pike Apt 3, Arlington, VA 22204",
     phone: "+1 (571) 622-6216",
     email: "Turanunion.logisticsinc@gmail.com",
-    utilityNotice: "24/7 North American & Cross-Border Dispatch Desk",
+    utilityNotice: "24/7 US Nationwide Interstate Dispatch Desk",
   },
   sections: {
     showCounters: true,

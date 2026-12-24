@@ -66,7 +66,7 @@ export default function Footer() {
               )}
             </div>
             <p className="text-sm text-[#202B38]/75 leading-relaxed mb-4">
-              {tr("Enterprise freight transportation, cross-border coordination, and real-time logistics intelligence built on safety, transparency, and operational precision.")}
+              {tr("Enterprise US domestic freight transportation, interstate fleet coordination, and real-time logistics intelligence built on safety, transparency, and operational precision.")}
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E2ECF7] text-xs font-medium text-[#102B50]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#1769D2]" />

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Blog & Logistics News",
-  description: "Industry briefs on cross-border customs, Scope 3 freight emissions, and cold-chain logistics.",
+  description: "Industry briefs on US interstate freight capacity, Scope 3 freight emissions, and cold-chain logistics.",
 };
 
 export default function BlogPage() {
